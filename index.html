@@ -2,10 +2,21 @@
 <html lang="bg">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Късмети ПГИ" />
+  <meta name="theme-color" content="#0f3d2e" />
+
+  <!-- Вграден PWA Manifest за отваряне на цял екран без адресна лента -->
+  <link rel="manifest" href='data:application/manifest+json;utf8,{"name":"Учителски късмети — ПГИ","short_name":"Късмети ПГИ","start_url":".","display":"standalone","background_color":"#0f3d2e","theme_color":"#0f3d2e","orientation":"portrait","icons":[{"src":"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230f3d2e%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2260%22>🎄</text></svg>","sizes":"192x192","type":"image/svg+xml"}]}' />
+
   <title>Учителски късмети — Професионална гимназия по икономика</title>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
   <!-- Google Fonts: Comfortaa & Nunito -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +27,8 @@
       theme: {
         extend: {
           colors: {
-            chalkboard: '#1b3a2f',
-            chalkboardDark: '#122921',
+            board: '#0f3d2e',
+            boardDark: '#09281e',
             gold: '#f4c430',
             goldLight: '#fce38a',
             cream: '#fdf8ee',
@@ -34,36 +45,161 @@
   </script>
 
   <style>
-    /* Основен фон тип класна дъска */
-    body {
-      background-color: #1b3a2f;
+    * {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    :root {
+      --bg-main: #0f3d2e;
+      --bg-dark: #09281e;
+      --accent-gold: #f4c430;
+      --accent-gold-light: #fce38a;
+      --bg-glow-1: rgba(255, 255, 255, 0.06);
+      --bg-glow-2: rgba(244, 196, 48, 0.08);
+      --card-front-a: #8b1e3f;
+      --card-front-b: #69142e;
+      --card-front-c: #4d0d21;
+    }
+
+    body.theme-chalkboard {
+      --bg-main: #0f3d2e;
+      --bg-dark: #09281e;
+      --accent-gold: #f3c969;
+      --accent-gold-light: #fce38a;
+      --bg-glow-1: rgba(255, 255, 255, 0.06);
+      --bg-glow-2: rgba(243, 201, 105, 0.09);
+      --card-front-a: #8b1e3f;
+      --card-front-b: #69142e;
+      --card-front-c: #4d0d21;
+    }
+
+    body.theme-cozy {
+      --bg-main: #4a0e1b;
+      --bg-dark: #2c0710;
+      --accent-gold: #ffd166;
+      --accent-gold-light: #ffe69e;
+      --bg-glow-1: rgba(255, 209, 102, 0.12);
+      --bg-glow-2: rgba(239, 71, 111, 0.10);
+      --card-front-a: #0f3d2e;
+      --card-front-b: #0b2d22;
+      --card-front-c: #061c15;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      background-color: var(--bg-main);
       background-image:
-        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.05) 0%, transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(244, 196, 48, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 18% 12%, var(--bg-glow-1) 0%, transparent 42%),
+        radial-gradient(circle at 82% 88%, var(--bg-glow-2) 0%, transparent 48%),
         repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 2px, transparent 2px, transparent 6px);
       color: #fdf8ee;
       font-family: 'Nunito', sans-serif;
       overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.35s ease;
     }
 
-    .chalk-border {
-      border: 2px dashed rgba(253, 248, 238, 0.25);
+    /* Адаптация на повърхностите спрямо активната тема */
+    body.theme-cozy .bg-board,
+    body.theme-cozy .bg-board\/90 {
+      background-color: rgba(74, 14, 27, 0.94) !important;
+      transition: background-color 0.45s ease;
+    }
+    body.theme-cozy .bg-boardDark,
+    body.theme-cozy .bg-boardDark\/80,
+    body.theme-cozy .bg-boardDark\/85,
+    body.theme-cozy .bg-boardDark\/90 {
+      background-color: rgba(44, 7, 16, 0.88) !important;
+      transition: background-color 0.45s ease;
+    }
+    body.theme-cozy .text-gold {
+      color: var(--accent-gold) !important;
+    }
+    body.theme-cozy .text-goldLight {
+      color: var(--accent-gold-light) !important;
+    }
+    body.theme-cozy .bg-gold {
+      background-color: var(--accent-gold) !important;
+    }
+    body.theme-cozy .card-front-surface {
+      background: linear-gradient(135deg, var(--card-front-a), var(--card-front-b), var(--card-front-c)) !important;
     }
 
-    /* 3D Карта */
+    /* Коледен гирлянд (видим само в тема „Коледен уют“) */
+    .garland-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      pointer-events: none;
+      z-index: 25;
+      display: none;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 8px;
+      overflow: hidden;
+    }
+
+    body.theme-cozy .garland-wrap {
+      display: flex;
+    }
+
+    .garland-wire {
+      position: absolute;
+      top: -14px;
+      left: -10px;
+      right: -10px;
+      height: 24px;
+      border-bottom: 2px solid rgba(255, 209, 102, 0.4);
+      border-radius: 0 0 50% 50%;
+    }
+
+    .bulb {
+      position: relative;
+      width: 11px;
+      height: 15px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 7px;
+      box-shadow: 0 0 12px currentColor, 0 0 22px currentColor;
+      animation: twinkle 2.4s ease-in-out infinite alternate;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 5px;
+      height: 5px;
+      background: #2b2b2b;
+      border-radius: 1px;
+    }
+
+    .bulb.b-gold { background: #ffd166; color: #ffd166; animation-delay: 0s; }
+    .bulb.b-warm { background: #fff3b0; color: #fff3b0; animation-delay: 0.6s; }
+    .bulb.b-red  { background: #ef476f; color: #ef476f; animation-delay: 1.1s; }
+    .bulb.b-green { background: #2ec4b6; color: #2ec4b6; animation-delay: 1.6s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.55; transform: scale(0.92); filter: brightness(0.9); }
+      100% { opacity: 1; transform: scale(1.08); filter: brightness(1.25); }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html { color-scheme: dark; }
+    }
+
+    /* 3D обръщане на картата */
     .perspective-1000 {
-      perspective: 1200px;
+      perspective: 1000px;
     }
 
     .card-inner {
       position: relative;
       width: 100%;
-      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
       transform-style: preserve-3d;
-    }
-
-    .card-inner.is-flipped {
-      transform: rotateY(180deg);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .card-face {
@@ -75,46 +211,17 @@
       transform: rotateY(180deg);
     }
 
-    /* Анимация за разклащане при празно име */
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-7px); }
-      40%, 80% { transform: translateX(7px); }
+    /* Рамка в стил класна дъска и мобилен padding */
+    .chalk-border {
+      border: 2px solid rgba(244, 196, 48, 0.28);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     }
 
-    .animate-shake {
-      animation: shake 0.42s ease-in-out;
+    .safe-pad {
+      padding: max(12px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom)) 14px;
     }
 
-    /* Анимация при смяна на късмет */
-    @keyframes popIn {
-      0% { transform: scale(0.9); opacity: 0.3; }
-      60% { transform: scale(1.03); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .animate-pop {
-      animation: popIn 0.45s ease-out forwards;
-    }
-
-    /* Падащи снежинки */
-    .snowflake {
-      position: fixed;
-      top: -20px;
-      color: rgba(253, 248, 238, 0.25);
-      pointer-events: none;
-      user-select: none;
-      z-index: 0;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
-      10% { opacity: 0.35; }
-      90% { opacity: 0.35; }
-      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
-    }
-
+    /* Canvas за конфети и контейнер за сняг */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -124,7 +231,28 @@
       z-index: 60;
     }
 
-    /* Зона за печат на A4 QR плакат */
+    #snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    @keyframes snowfall {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+      100% { transform: translateY(110vh) translateX(24px) rotate(360deg); }
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: #ffffff;
+      pointer-events: none;
+      animation: snowfall linear infinite;
+    }
+
+    /* Скрит A4 плакат (вижда се само при печат) */
     #poster-print-area {
       display: none;
     }
@@ -133,32 +261,28 @@
       body {
         background: #ffffff !important;
         color: #111111 !important;
-        margin: 0;
-        padding: 0;
       }
-
       .no-print {
         display: none !important;
       }
-
       #poster-print-area {
         display: flex !important;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        min-height: 96vh;
-        padding: 32px;
         text-align: center;
-        border: 8px double #1b3a2f;
-        margin: 12px;
-        border-radius: 20px;
-        background: #ffffff;
-        color: #1b3a2f;
+        min-height: 92vh;
+        padding: 32px;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col relative selection:bg-gold selection:text-chalkboardDark">
+<body class="theme-chalkboard flex flex-col relative selection:bg-gold selection:text-boardDark">
+
+  <!-- Коледен гирлянд с мигащи светлинки (активен в тема „Коледен уют“) -->
+  <div id="cozy-garland" class="garland-wrap no-print" aria-hidden="true">
+    <div class="garland-wire"></div>
+  </div>
 
   <!-- Canvas за конфети -->
   <canvas id="confetti-canvas" class="no-print"></canvas>
@@ -167,73 +291,64 @@
   <div id="snow-container" class="no-print" aria-hidden="true"></div>
 
   <!-- ===================================================================== -->
-  <!-- ОСНОВНО ПРИЛОЖЕНИЕ (СКРИВА СЕ ПРИ ПЕЧАТ)                              -->
+  <!-- ОСНОВНО ПРИЛОЖЕНИЕ (НЯМА ВИДИМ АДМИН БУТОН!)                          -->
   <!-- ===================================================================== -->
-  <div id="app-shell" class="no-print relative z-10 flex-1 flex flex-col max-w-4xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+  <div id="app-shell" class="no-print relative z-10 flex-1 flex flex-col max-w-2xl w-full mx-auto safe-pad">
 
-    <!-- Горна лента с бутони за звук и организатор -->
-    <div class="flex items-center justify-between gap-2 mb-4">
-      <div id="sync-mini-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-chalkboardDark/80 border border-cream/15 text-xs font-bold text-cream/80">
-        <span id="sync-mini-dot">🟡</span>
-        <span id="sync-mini-text">Локален режим</span>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button id="btn-sound" onclick="toggleSound()" title="Включи/изключи звук"
-          class="px-3 py-1.5 rounded-xl bg-chalkboardDark/80 hover:bg-chalkboardDark border border-cream/20 text-sm font-bold text-cream transition-all">
-          <span id="sound-icon">🔊</span>
-        </button>
-        <button onclick="openAdminModal()"
-          class="px-3.5 py-1.5 rounded-xl bg-chalkboardDark/80 hover:bg-gold hover:text-chalkboardDark border border-gold/40 text-xs sm:text-sm font-bold text-goldLight transition-all flex items-center gap-1.5">
-          <span>🔑</span>
-          <span>За организатора</span>
-        </button>
-      </div>
+    <!-- Горна лента: превключвател за тема + бутон за звук (админ бутонът е напълно скрит) -->
+    <div class="flex items-center justify-end gap-2 mb-2">
+      <button id="btn-theme" onclick="toggleTheme()" title="Смени тема: Зелена класна дъска / Коледен уют"
+        class="h-11 px-3.5 rounded-2xl bg-boardDark/80 hover:bg-boardDark active:scale-95 border border-cream/20 text-xs sm:text-sm font-bold text-goldLight flex items-center gap-1.5 shadow-md transition-all">
+        <span id="theme-icon" class="text-base">🎄</span>
+        <span id="theme-label" class="hidden sm:inline">Коледен уют</span>
+      </button>
+      <button id="btn-sound" onclick="toggleSound()" title="Включи/изключи звук"
+        class="w-11 h-11 rounded-2xl bg-boardDark/80 hover:bg-boardDark active:scale-95 border border-cream/20 text-lg flex items-center justify-center shadow-md transition-all">
+        <span id="sound-icon">🔊</span>
+      </button>
     </div>
 
-    <!-- Заглавие и име на училището -->
-    <header class="text-center mb-6">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bordeaux/90 border border-gold/40 text-goldLight text-xs sm:text-sm font-bold tracking-wide shadow-md mb-3">
+    <!-- Заглавие и емблема (5 бързи почуквания = таен админ вход на телефон) -->
+    <header class="text-center mb-5 select-none">
+      <div id="secret-tap-badge" role="button" tabindex="0"
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bordeaux/95 border border-gold/40 text-goldLight text-xs sm:text-sm font-bold tracking-wide shadow-md mb-3 cursor-pointer active:scale-95 transition-transform">
         <span>🎄</span>
         <span id="header-school-name">Професионална гимназия по икономика</span>
         <span>✨</span>
       </div>
 
-      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-cream tracking-tight drop-shadow-md">
+      <h1 id="secret-tap-title" role="button" tabindex="0"
+        class="font-display text-3xl sm:text-4xl font-bold text-cream tracking-tight drop-shadow-md cursor-pointer">
         Учителски <span class="text-gold">късмети</span>
       </h1>
-      <p id="header-wish-text" class="mt-2 text-cream/85 text-sm sm:text-base max-w-xl mx-auto">
-        Весели празници и успешна нова година! Изтегли своите 3 празнични късмета ☕🍎🔔
+      <p id="header-wish-text" class="mt-2 text-cream/85 text-sm sm:text-base max-w-md mx-auto leading-snug">
+        Весели празници и успешна нова година! Изтегли своите 3 римувани късмета ☕🍎🔔
       </p>
     </header>
 
-    <!-- ОСНОВНА СЕКЦИЯ: ВЪВЕЖДАНЕ НА ИМЕ И ТЕГЛЕНЕ -->
-    <main class="flex-1 flex flex-col items-center">
+    <main class="flex-1 flex flex-col items-center w-full">
 
       <!-- Панел за име и 3 звездички-слота -->
-      <section id="name-panel" class="w-full max-w-2xl bg-chalkboardDark/75 chalk-border rounded-2xl p-4 sm:p-5 mb-5 shadow-lg transition-all">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="flex-1">
+      <section id="name-panel" class="w-full bg-boardDark/80 chalk-border rounded-3xl p-4 sm:p-5 mb-4 shadow-xl transition-all">
+        <div class="flex flex-col gap-3">
+          <div>
             <label for="teacher-name" class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-goldLight mb-1.5">
-              <span>👩‍🏫 Твоето име и фамилия (задължително)</span>
+              <span>👩‍🏫 Твоето име и фамилия</span>
               <span id="lock-status-badge" class="text-xs font-bold text-cream/70">🔒 Заключено</span>
             </label>
-            <div class="relative">
-              <input type="text" id="teacher-name" autocomplete="name" placeholder="напр. Мария Иванова"
-                class="w-full px-4 py-3 rounded-xl bg-chalkboard border border-cream/30 text-cream placeholder-cream/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition-all text-base font-semibold" />
-            </div>
+            <input type="text" id="teacher-name" autocomplete="name" placeholder="Въведи името си (напр. Мария Иванова)"
+              class="w-full px-4 py-3.5 rounded-2xl bg-board border border-cream/30 text-cream placeholder-cream/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 transition-all text-base font-bold" />
             <p id="name-error" class="hidden mt-1.5 text-xs font-bold text-red-300">
               ⚠️ Моля, въведете името си (поне 2 букви), за да отключите късметите!
             </p>
             <p id="device-lock-notice" class="hidden mt-1.5 text-xs font-semibold text-goldLight/90">
-              📱 Това устройство е обвързано с този учител.
+              📱 Това устройство е запазено за този учител.
             </p>
           </div>
 
-          <!-- 3 Звездички-слота -->
-          <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
-            <span class="text-xs font-bold uppercase tracking-wider text-cream/70">Твоите 3 късмета</span>
-            <div class="flex items-center gap-2 bg-chalkboard px-3.5 py-2 rounded-xl border border-gold/30">
+          <div class="flex items-center justify-between bg-board/90 px-4 py-2.5 rounded-2xl border border-gold/25">
+            <span class="text-xs font-bold uppercase tracking-wider text-cream/75">Твоите 3 късмета</span>
+            <div class="flex items-center gap-2">
               <span id="slot-1" class="text-2xl opacity-30 transition-all">⭐</span>
               <span id="slot-2" class="text-2xl opacity-30 transition-all">⭐</span>
               <span id="slot-3" class="text-2xl opacity-30 transition-all">⭐</span>
@@ -244,49 +359,49 @@
       </section>
 
       <!-- 3D Интерактивна карта -->
-      <div class="w-full max-w-2xl perspective-1000 mb-5">
+      <div class="w-full perspective-1000 mb-4">
         <div id="fortune-card" onclick="drawFortune()" role="button" tabindex="0" aria-label="Изтегли късмет"
-          class="card-inner cursor-pointer min-h-[280px] sm:min-h-[310px] rounded-3xl">
+          class="card-inner cursor-pointer min-h-[265px] sm:min-h-[295px] rounded-3xl">
 
           <!-- ПРЕДНА СТРАНА -->
-          <div class="card-face absolute inset-0 rounded-3xl bg-gradient-to-br from-bordeaux via-bordeauxDark to-[#4d0d21] border-2 border-gold/60 shadow-2xl p-6 sm:p-9 flex flex-col items-center justify-center text-center overflow-hidden">
+          <div class="card-face card-front-surface absolute inset-0 rounded-3xl bg-gradient-to-br from-bordeaux via-bordeauxDark to-[#4d0d21] border-2 border-gold/60 shadow-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center overflow-hidden">
             <div class="absolute top-3 left-3 text-gold/40 text-xl">✦</div>
             <div class="absolute top-3 right-3 text-gold/40 text-xl">✦</div>
             <div class="absolute bottom-3 left-3 text-gold/40 text-xl">✦</div>
             <div class="absolute bottom-3 right-3 text-gold/40 text-xl">✦</div>
 
-            <div id="front-icon" class="w-20 h-20 rounded-full bg-gold/15 border-2 border-gold/50 flex items-center justify-center text-4xl mb-4 shadow-inner transition-transform">
+            <div id="front-icon" class="w-20 h-20 rounded-full bg-gold/15 border-2 border-gold/50 flex items-center justify-center text-4xl mb-3 shadow-inner transition-transform">
               🔒
             </div>
             <h2 id="front-title" class="font-display text-2xl sm:text-3xl font-bold text-goldLight mb-2">
               Въведи името си
             </h2>
-            <p id="front-subtitle" class="text-cream/85 text-sm sm:text-base max-w-md">
-              Напиши името си в полето по-горе, за да отключиш своите 3 коледно-новогодишни късмета!
+            <p id="front-subtitle" class="text-cream/85 text-sm sm:text-base max-w-sm leading-snug">
+              Напиши името си по-горе, за да отключиш своите 3 римувани късмета!
             </p>
           </div>
 
           <!-- ЗАДНА СТРАНА -->
-          <div class="card-face card-back absolute inset-0 rounded-3xl bg-cream text-chalkboardDark border-4 border-gold shadow-2xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+          <div class="card-face card-back absolute inset-0 rounded-3xl bg-cream text-boardDark border-4 border-gold shadow-2xl p-5 sm:p-7 flex flex-col justify-between overflow-hidden">
             <div class="absolute inset-2.5 rounded-2xl border-2 border-dashed border-bordeaux/25 pointer-events-none"></div>
 
             <div class="relative z-10 flex items-center justify-between gap-2">
               <span id="card-category-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-bordeaux text-cream text-xs font-bold shadow-sm">
                 Късмет №1
               </span>
-              <span id="card-teacher-label" class="text-xs sm:text-sm font-extrabold text-bordeaux truncate max-w-[60%]">
+              <span id="card-teacher-label" class="text-xs sm:text-sm font-extrabold text-bordeaux truncate max-w-[58%]">
                 ✨ Учителски късмет ✨
               </span>
             </div>
 
-            <div id="fortune-content-wrap" class="relative z-10 my-4 flex flex-col items-center text-center">
-              <div id="fortune-emoji" class="text-4xl sm:text-5xl mb-3 drop-shadow-sm">🎉</div>
-              <p id="fortune-text" class="font-display text-lg sm:text-2xl font-bold text-chalkboardDark leading-snug sm:leading-relaxed">
+            <div id="fortune-content-wrap" class="relative z-10 my-3 flex flex-col items-center text-center">
+              <div id="fortune-emoji" class="text-4xl sm:text-5xl mb-2.5 drop-shadow-sm">🎉</div>
+              <p id="fortune-text" class="font-display text-base sm:text-xl font-bold text-boardDark leading-relaxed whitespace-pre-line">
                 Тук ще се появи твоят късмет!
               </p>
             </div>
 
-            <div class="relative z-10 flex items-center justify-center gap-2 text-xs font-bold text-chalkboard/60 uppercase tracking-widest">
+            <div class="relative z-10 flex items-center justify-center gap-2 text-[11px] font-bold text-board/60 uppercase tracking-widest">
               <span>❄️</span>
               <span id="card-footer-school">Професионална гимназия по икономика</span>
               <span>❄️</span>
@@ -296,34 +411,34 @@
         </div>
       </div>
 
-      <!-- Главен бутон за теглене -->
-      <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-2xl mb-7">
+      <!-- Главен бутон за теглене (удобен за палец) -->
+      <div class="w-full mb-6">
         <button id="btn-draw" onclick="drawFortune()"
-          class="w-full sm:w-auto min-w-[260px] px-8 py-4 rounded-2xl bg-gradient-to-r from-gold to-goldLight hover:brightness-105 active:scale-95 text-chalkboardDark font-display font-bold text-base sm:text-lg shadow-xl transition-all flex items-center justify-center gap-2">
+          class="w-full px-6 py-4 rounded-2xl bg-gradient-to-r from-gold to-goldLight hover:brightness-105 active:scale-[0.98] text-boardDark font-display font-bold text-base sm:text-lg shadow-xl transition-all flex items-center justify-center gap-2">
           <span id="btn-draw-icon">🔒</span>
           <span id="btn-draw-label">Въведи име, за да теглиш</span>
         </button>
       </div>
 
-      <!-- СЕКЦИЯ: ТВОИТЕ ИЗТЕГЛЕНИ КЪСМЕТИ (до 3 бр.) -->
-      <section id="my-fortunes-section" class="hidden w-full max-w-2xl bg-chalkboardDark/80 chalk-border rounded-3xl p-5 sm:p-6 shadow-xl">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-cream/15">
+      <!-- СЕКЦИЯ: ТВОИТЕ ИЗТЕГЛЕНИ КЪСМЕТИ -->
+      <section id="my-fortunes-section" class="hidden w-full bg-boardDark/85 chalk-border rounded-3xl p-4 sm:p-5 shadow-xl mb-4">
+        <div class="flex flex-col gap-3 mb-4 pb-3 border-b border-cream/15">
           <div>
             <h3 class="font-display text-lg sm:text-xl font-bold text-goldLight">
               🎁 Твоите изтеглени късмети
             </h3>
-            <p id="my-fortunes-subtitle" class="text-xs sm:text-sm text-cream/75">
-              Запази ги или ги сподели с колегите!
+            <p class="text-xs sm:text-sm text-cream/75">
+              Запази ги като празнична картичка или ги копирай за споделяне!
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button onclick="copyMyFortunes()"
-              class="px-4 py-2 rounded-xl bg-bordeaux hover:bg-bordeauxDark active:scale-95 text-cream font-bold text-xs sm:text-sm border border-gold/30 shadow-md transition-all flex items-center gap-1.5">
+              class="w-full px-4 py-3 rounded-2xl bg-bordeaux hover:bg-bordeauxDark active:scale-[0.98] text-cream font-bold text-sm border border-gold/30 shadow-md transition-all flex items-center justify-center gap-2">
               <span>📋</span>
-              <span>Копирай моите късмети</span>
+              <span>Копирай текста</span>
             </button>
             <button onclick="downloadFortuneCard()"
-              class="px-4 py-2 rounded-xl bg-gold hover:bg-goldLight active:scale-95 text-chalkboardDark font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-1.5">
+              class="w-full px-4 py-3 rounded-2xl bg-gold hover:bg-goldLight active:scale-[0.98] text-boardDark font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
               <span>🖼️</span>
               <span>Запази като картичка</span>
             </button>
@@ -337,25 +452,24 @@
 
     </main>
 
-    <!-- Футър -->
-    <footer class="mt-10 pt-4 border-t border-cream/10 text-center text-xs sm:text-sm text-cream/60">
-      <span id="footer-school-text">Професионална гимназия по икономика</span> • 105 учителски късмета 🍎✨
+    <!-- Изчистен футър без технически детайли -->
+    <footer class="mt-6 pt-4 border-t border-cream/10 text-center text-xs text-cream/55">
+      <span id="footer-school-text">Професионална гимназия по икономика</span> • 108 римувани късмета 🍎✨
     </footer>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- МОДАЛ: АДМИН ПАНЕЛ (ЗА ОРГАНИЗАТОРА)                                  -->
+  <!-- СКРИТ АДМИН ПАНЕЛ (Ctrl+Shift+A или 5 почуквания върху заглавието)    -->
   <!-- ===================================================================== -->
-  <div id="admin-modal" class="no-print hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-    <div class="bg-chalkboardDark border-2 border-gold/50 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto">
+  <div id="admin-modal" class="no-print hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-boardDark border-2 border-gold/50 rounded-3xl w-full max-w-4xl max-h-[92dvh] flex flex-col shadow-2xl overflow-hidden my-auto">
 
-      <!-- Хедър на модала -->
-      <div class="flex items-center justify-between px-5 sm:px-6 py-4 bg-chalkboard border-b border-cream/15">
+      <div class="flex items-center justify-between px-5 py-4 bg-board border-b border-cream/15">
         <div class="flex items-center gap-2">
           <span class="text-xl">🔑</span>
           <h2 class="font-display text-lg sm:text-xl font-bold text-goldLight">Табло за организатора</h2>
         </div>
-        <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-chalkboardDark hover:bg-bordeaux text-cream font-bold transition-colors flex items-center justify-center">
+        <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-boardDark hover:bg-bordeaux text-cream font-bold transition-colors flex items-center justify-center">
           ✕
         </button>
       </div>
@@ -364,70 +478,63 @@
       <div id="admin-pin-screen" class="p-6 sm:p-10 flex flex-col items-center text-center">
         <div class="w-16 h-16 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-3xl mb-4">🛡️</div>
         <h3 class="font-display text-xl font-bold text-cream mb-1">Въведи ПИН код</h3>
-        <p class="text-xs sm:text-sm text-cream/70 mb-5">ПИН код по подразбиране: <strong class="text-gold">2026</strong></p>
+        <p class="text-xs sm:text-sm text-cream/70 mb-5">Само за организатора</p>
 
         <div class="flex items-center gap-2 w-full max-w-xs">
-          <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="10" placeholder="ПИН код..."
-            class="flex-1 px-4 py-3 rounded-xl bg-chalkboard border border-cream/30 text-center text-lg tracking-widest font-bold text-cream focus:outline-none focus:border-gold" />
+          <input type="password" id="admin-pin-input" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="••••"
+            class="flex-1 px-4 py-3 rounded-xl bg-board border border-cream/30 text-center text-lg tracking-widest font-bold text-cream focus:outline-none focus:border-gold" />
           <button onclick="verifyAdminPin()"
-            class="px-5 py-3 rounded-xl bg-gold hover:bg-goldLight text-chalkboardDark font-bold transition-all">
+            class="px-5 py-3 rounded-xl bg-gold hover:bg-goldLight text-boardDark font-bold transition-all">
             Влез
           </button>
         </div>
         <p id="admin-pin-error" class="hidden mt-3 text-xs font-bold text-red-400">❌ Грешен ПИН код!</p>
       </div>
 
-      <!-- Съдържание на Админ панела (след успешен ПИН) -->
-      <div id="admin-content" class="hidden flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+      <!-- Съдържание на Админ панела -->
+      <div id="admin-content" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
 
-        <!-- Бърз бутон за TV режим -->
-        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-bordeaux/80 to-bordeauxDark/80 border border-gold/40">
+        <!-- Бутон за TV режим -->
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-bordeaux/85 to-bordeauxDark/85 border border-gold/40">
           <div>
             <h3 class="font-display font-bold text-goldLight text-base sm:text-lg">📺 Екран на живо (TV / Проектор)</h3>
-            <p class="text-xs sm:text-sm text-cream/85">Пълноекранен празничен режим за тържество с авто-опресняване на 10 сек.</p>
+            <p class="text-xs sm:text-sm text-cream/85">Пълноекранен празничен режим с авто-опресняване на 10 сек.</p>
           </div>
           <button onclick="openTvMode()"
-            class="px-5 py-2.5 rounded-xl bg-gold hover:bg-goldLight text-chalkboardDark font-bold text-sm shadow-lg transition-all">
+            class="px-5 py-2.5 rounded-xl bg-gold hover:bg-goldLight text-boardDark font-bold text-sm shadow-lg transition-all">
             Стартирай TV режим
           </button>
         </div>
 
-        <!-- 1. СЕКЦИЯ: ВРЪЗКА С GOOGLE ТАБЛИЦА -->
-        <section class="p-4 sm:p-5 rounded-2xl bg-chalkboard/90 border border-cream/15 space-y-3">
+        <!-- 1. Връзка с Google Таблица -->
+        <section class="p-4 sm:p-5 rounded-2xl bg-board/90 border border-cream/15 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-display font-bold text-goldLight text-base">📊 Връзка с Google Таблица</h3>
+            <h3 class="font-display font-bold text-goldLight text-base">📊 Google Таблица (Google Sheets)</h3>
             <span id="admin-sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-yellow-500/20 text-yellow-200 border border-yellow-400/40">
-              🟡 Локален режим (без Google Таблица)
+              🟡 Локален режим
             </span>
           </div>
-
           <p class="text-xs text-cream/75">
-            Постави Web App URL от Google Apps Script. Ако е зададен директно в кода (<code class="text-goldLight">GOOGLE_SHEET_API_URL</code>), той е с приоритет.
+            Постави Google Apps Script Web App URL (<code class="text-goldLight">/exec</code>). Запазва се в браузъра и се използва автоматично.
           </p>
-
           <div class="flex flex-col sm:flex-row gap-2">
             <input type="url" id="admin-sheet-url" placeholder="https://script.google.com/macros/s/.../exec"
-              class="flex-1 px-3.5 py-2.5 rounded-xl bg-chalkboardDark border border-cream/25 text-cream text-xs sm:text-sm focus:outline-none focus:border-gold" />
-            <button onclick="saveSheetUrl()"
-              class="px-4 py-2.5 rounded-xl bg-gold hover:bg-goldLight text-chalkboardDark font-bold text-xs sm:text-sm shrink-0">
-              Запази URL
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-boardDark border border-cream/25 text-cream text-xs sm:text-sm focus:outline-none focus:border-gold" />
+            <button onclick="saveAndSyncSheet()"
+              class="px-4 py-2.5 rounded-xl bg-gold hover:bg-goldLight text-boardDark font-bold text-xs sm:text-sm shrink-0">
+              Запази и синхронизирай
             </button>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button onclick="testSheetConnection()"
-              class="px-3.5 py-2 rounded-xl bg-chalkboardDark hover:bg-chalkboard border border-gold/40 text-goldLight font-bold text-xs sm:text-sm transition-all">
-              🔌 Тествай връзката
-            </button>
-            <button onclick="refreshFromSheet(true)"
-              class="px-3.5 py-2 rounded-xl bg-chalkboardDark hover:bg-chalkboard border border-cream/25 text-cream font-bold text-xs sm:text-sm transition-all">
-              🔄 Обнови от таблицата
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="fetchRecordsFromSheet(true)"
+              class="px-3.5 py-2 rounded-xl bg-boardDark hover:bg-board border border-cream/25 text-cream font-bold text-xs sm:text-sm">
+              🔄 Опресни от таблицата
             </button>
           </div>
         </section>
 
-        <!-- 2. СЕКЦИЯ: LIVE РЕЗУЛТАТИ И СТАТИСТИКА -->
-        <section class="p-4 sm:p-5 rounded-2xl bg-chalkboard/90 border border-cream/15 space-y-4">
+        <!-- 2. Live резултати -->
+        <section class="p-4 sm:p-5 rounded-2xl bg-board/90 border border-cream/15 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="font-display font-bold text-goldLight text-base">📋 Изтеглени късмети по учители</h3>
@@ -435,50 +542,48 @@
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="exportCsv()"
-                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-all">
+                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm">
                 📥 Експорт CSV (Excel)
               </button>
               <button onclick="confirmClearAll()"
-                class="px-3.5 py-2 rounded-xl bg-red-700/80 hover:bg-red-600 text-white font-bold text-xs sm:text-sm transition-all">
+                class="px-3.5 py-2 rounded-xl bg-red-700/80 hover:bg-red-600 text-white font-bold text-xs sm:text-sm">
                 🗑️ Нулирай всички
               </button>
             </div>
           </div>
 
           <input type="text" id="admin-search" oninput="renderAdminRecords()" placeholder="🔍 Търси учител или дума от късмет..."
-            class="w-full px-4 py-2.5 rounded-xl bg-chalkboardDark border border-cream/25 text-cream text-sm focus:outline-none focus:border-gold" />
+            class="w-full px-4 py-2.5 rounded-xl bg-boardDark border border-cream/25 text-cream text-sm focus:outline-none focus:border-gold" />
 
-          <div id="admin-records-list" class="space-y-3 max-h-[320px] overflow-y-auto pr-1">
-            <!-- Попълва се динамично -->
-          </div>
+          <div id="admin-records-list" class="space-y-3 max-h-[300px] overflow-y-auto pr-1"></div>
         </section>
 
-        <!-- 3. СЕКЦИЯ: НАСТРОЙКИ НА УЧИЛИЩЕТО И УСТРОЙСТВОТО -->
-        <section class="p-4 sm:p-5 rounded-2xl bg-chalkboard/90 border border-cream/15 space-y-4">
+        <!-- 3. Настройки -->
+        <section class="p-4 sm:p-5 rounded-2xl bg-board/90 border border-cream/15 space-y-4">
           <h3 class="font-display font-bold text-goldLight text-base">⚙️ Настройки</h3>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold text-cream/75 mb-1">Име на училището</label>
               <input type="text" id="admin-school-input"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-chalkboardDark border border-cream/25 text-cream text-sm focus:outline-none focus:border-gold" />
+                class="w-full px-3.5 py-2.5 rounded-xl bg-boardDark border border-cream/25 text-cream text-sm focus:outline-none focus:border-gold" />
             </div>
             <div>
               <label class="block text-xs font-bold text-cream/75 mb-1">Празнично пожелание</label>
               <input type="text" id="admin-wish-input"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-chalkboardDark border border-cream/25 text-cream text-sm focus:outline-none focus:border-gold" />
+                class="w-full px-3.5 py-2.5 rounded-xl bg-boardDark border border-cream/25 text-cream text-sm focus:outline-none focus:border-gold" />
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
             <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
               <input type="checkbox" id="admin-device-lock-toggle" class="sr-only peer" />
-              <div class="relative w-11 h-6 bg-chalkboardDark border border-cream/30 rounded-full peer peer-checked:bg-gold transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-cream peer-checked:after:bg-chalkboardDark after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+              <div class="relative w-11 h-6 bg-boardDark border border-cream/30 rounded-full peer peer-checked:bg-gold transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-cream peer-checked:after:bg-boardDark after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
               <span class="text-sm font-semibold text-cream/90">Заключване по устройство (1 телефон = 1 учител)</span>
             </label>
 
             <button onclick="unlockCurrentDevice()"
-              class="px-3.5 py-2 rounded-xl bg-chalkboardDark hover:bg-bordeaux border border-cream/25 text-xs font-bold text-cream transition-all">
+              class="px-3.5 py-2 rounded-xl bg-boardDark hover:bg-bordeaux border border-cream/25 text-xs font-bold text-cream">
               🔓 Отключи това устройство
             </button>
           </div>
@@ -486,22 +591,22 @@
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2 border-t border-cream/10">
             <div class="flex items-center gap-2">
               <input type="password" id="admin-new-pin" placeholder="Нов ПИН код..."
-                class="w-40 px-3.5 py-2 rounded-xl bg-chalkboardDark border border-cream/25 text-cream text-sm focus:outline-none focus:border-gold" />
+                class="w-40 px-3.5 py-2 rounded-xl bg-boardDark border border-cream/25 text-cream text-sm focus:outline-none focus:border-gold" />
               <button onclick="changeAdminPin()"
-                class="px-3.5 py-2 rounded-xl bg-chalkboardDark hover:bg-gold hover:text-chalkboardDark border border-gold/40 text-goldLight font-bold text-xs sm:text-sm transition-all">
+                class="px-3.5 py-2 rounded-xl bg-boardDark hover:bg-gold hover:text-boardDark border border-gold/40 text-goldLight font-bold text-xs sm:text-sm">
                 Смени ПИН
               </button>
             </div>
 
             <button onclick="saveGeneralSettings()"
-              class="px-5 py-2.5 rounded-xl bg-gold hover:bg-goldLight text-chalkboardDark font-bold text-sm shadow-md transition-all">
+              class="px-5 py-2.5 rounded-xl bg-gold hover:bg-goldLight text-boardDark font-bold text-sm shadow-md">
               💾 Запази настройките
             </button>
           </div>
         </section>
 
-        <!-- 4. СЕКЦИЯ: QR КОД И A4 ПЛАКАТ -->
-        <section class="p-4 sm:p-5 rounded-2xl bg-chalkboard/90 border border-cream/15 space-y-4">
+        <!-- 4. QR код и A4 плакат -->
+        <section class="p-4 sm:p-5 rounded-2xl bg-board/90 border border-cream/15 space-y-4">
           <h3 class="font-display font-bold text-goldLight text-base">📱 QR код и A4 плакат за учителската стая</h3>
 
           <div class="flex flex-col sm:flex-row gap-4 items-center">
@@ -512,10 +617,10 @@
               <div>
                 <label class="block text-xs font-bold text-cream/75 mb-1">Линк към приложението (GitHub Pages / Netlify)</label>
                 <input type="url" id="admin-site-url" oninput="updateQrPreview()" placeholder="https://твоят-сайт.github.io/pgi-kusmeti/"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-chalkboardDark border border-cream/25 text-cream text-xs sm:text-sm focus:outline-none focus:border-gold" />
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-boardDark border border-cream/25 text-cream text-xs sm:text-sm focus:outline-none focus:border-gold" />
               </div>
               <button onclick="printQrPoster()"
-                class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gold hover:bg-goldLight text-chalkboardDark font-bold text-sm shadow-md transition-all">
+                class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gold hover:bg-goldLight text-boardDark font-bold text-sm shadow-md">
                 🖨️ Принтирай A4 QR плакат
               </button>
             </div>
@@ -527,10 +632,10 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ПЪЛНОЕКРАНЕН TV / ПРОЕКТОР РЕЖИМ                                      -->
+  <!-- TV / ПРОЕКТОР РЕЖИМ НА ЖИВО                                           -->
   <!-- ===================================================================== -->
-  <div id="tv-overlay" class="no-print hidden fixed inset-0 z-50 bg-chalkboard flex flex-col p-6 sm:p-10 overflow-hidden">
-    <div class="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-gold/30">
+  <div id="tv-overlay" class="no-print hidden fixed inset-0 z-50 bg-board flex flex-col p-6 sm:p-10 overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-gold/30">
       <div>
         <div class="text-goldLight text-sm sm:text-base font-bold uppercase tracking-widest" id="tv-school-name">
           Професионална гимназия по икономика
@@ -544,15 +649,13 @@
           0 учители • 0 късмета
         </span>
         <button onclick="closeTvMode()"
-          class="px-4 py-2 rounded-2xl bg-chalkboardDark hover:bg-gold hover:text-chalkboardDark border border-cream/25 text-cream font-bold text-sm transition-all">
+          class="px-4 py-2 rounded-2xl bg-boardDark hover:bg-gold hover:text-boardDark border border-cream/25 text-cream font-bold text-sm transition-all">
           ✕ Затвори TV
         </button>
       </div>
     </div>
 
-    <div id="tv-cards-grid" class="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 overflow-y-auto content-start">
-      <!-- Попълва се динамично -->
-    </div>
+    <div id="tv-cards-grid" class="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 overflow-y-auto content-start"></div>
 
     <div class="mt-4 pt-3 border-t border-cream/10 flex items-center justify-between text-xs sm:text-sm text-cream/65">
       <span>Сканирай QR кода в учителската стая, за да изтеглиш своите 3 късмета! ✨</span>
@@ -561,43 +664,39 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- МОДАЛ ЗА ПОТВЪРЖДЕНИЕ (ВМЕСТО confirm())                              -->
+  <!-- МОДАЛ ЗА ПОТВЪРЖДЕНИЕ                                                 -->
   <!-- ===================================================================== -->
   <div id="confirm-modal" class="no-print hidden fixed inset-0 z-[70] bg-black/75 flex items-center justify-center p-4">
-    <div class="bg-chalkboardDark border-2 border-gold/60 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
+    <div class="bg-boardDark border-2 border-gold/60 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
       <div class="text-4xl mb-3">⚠️</div>
       <h3 id="confirm-title" class="font-display text-xl font-bold text-goldLight mb-2">Сигурни ли сте?</h3>
       <p id="confirm-message" class="text-sm text-cream/85 mb-6">Това действие не може да бъде отменено.</p>
       <div class="flex items-center justify-center gap-3">
-        <button onclick="closeConfirmModal()" class="px-5 py-2.5 rounded-xl bg-chalkboard hover:bg-chalkboard/80 border border-cream/25 text-cream font-bold text-sm">
-          Отказ
-        </button>
-        <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm">
-          Потвърди
-        </button>
+        <button onclick="closeConfirmModal()" class="px-5 py-2.5 rounded-xl bg-board border border-cream/25 text-cream font-bold text-sm">Отказ</button>
+        <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm">Потвърди</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast известие -->
-  <div id="toast" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-2xl bg-gold text-chalkboardDark font-bold text-sm shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4 text-center max-w-[90vw]">
+  <!-- Toast -->
+  <div id="toast" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-2xl bg-gold text-boardDark font-bold text-sm shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4 text-center max-w-[90vw]">
     Готово!
   </div>
 
   <!-- ===================================================================== -->
-  <!-- A4 ПЛАКАТ ЗА ПЕЧАТ (ВИДИМ САМО ПРИ @media print)                      -->
+  <!-- A4 ПЛАКАТ ЗА ПЕЧАТ                                                    -->
   <!-- ===================================================================== -->
   <div id="poster-print-area">
     <div style="font-size: 20px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #8b1e3f; margin-bottom: 10px;" id="poster-school-name">
       Професионална гимназия по икономика
     </div>
-    <h1 style="font-family: 'Comfortaa', cursive; font-size: 42px; font-weight: 700; margin: 0 0 12px 0; color: #1b3a2f;">
+    <h1 style="font-family: 'Comfortaa', cursive; font-size: 42px; font-weight: 700; margin: 0 0 12px 0; color: #0f3d2e;">
       🎄 Учителски късмети ✨
     </h1>
     <p style="font-size: 18px; max-width: 540px; margin: 0 auto 28px auto; color: #333333;" id="poster-wish-text">
-      Весели празници и успешна нова година! Сканирай QR кода с телефона си и изтегли своите 3 празнични късмета!
+      Весели празници и успешна нова година! Сканирай QR кода с телефона си и изтегли своите 3 римувани късмета!
     </p>
-    <div style="padding: 20px; border: 4px solid #1b3a2f; border-radius: 24px; background: #ffffff; display: inline-block; margin-bottom: 24px;">
+    <div style="padding: 20px; border: 4px solid #0f3d2e; border-radius: 24px; background: #ffffff; display: inline-block; margin-bottom: 24px;">
       <img id="poster-qr-img" src="" alt="QR код за учителски късмети" style="width: 320px; height: 320px; display: block;" />
     </div>
     <div style="font-size: 20px; font-weight: 800; color: #8b1e3f; margin-bottom: 8px;">
@@ -612,176 +711,119 @@
   <!-- JAVASCRIPT ЛОГИКА                                                     -->
   <!-- ===================================================================== -->
   <script>
-    // =========================================================================
-    // 1. КОНФИГУРАЦИЯ НА GOOGLE SHEETS (ПОСТАВИ ТУК ЛИНКА ОТ GOOGLE APPS SCRIPT)
-    // =========================================================================
-    const GOOGLE_SHEET_API_URL = ""; // <-- ПОСТАВИ ТУК ЛИНКА ОТ GOOGLE APPS SCRIPT (Web App URL)
+    // Вграден Google Apps Script Web App URL (/exec)
+    const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwGoTWIGWcDc_82SaUbt80BNEaowS2aOy1FIRZ9XpKFzT3qO9e-0lGuS4jL6wIqy0kQ/exec";
 
-    // Ключове за localStorage
     const LS_KEYS = {
-      RECORDS: 'pgi_kusmeti_records_v3',
-      SETTINGS: 'pgi_kusmeti_settings_v3',
-      SHEET_URL: 'pgi_kusmeti_sheet_url_v3',
-      DEVICE_OWNER: 'pgi_kusmeti_device_owner_v3',
-      SOUND_MUTED: 'pgi_kusmeti_sound_muted_v3'
+      RECORDS: 'pgi_kusmeti_records_v4',
+      SETTINGS: 'pgi_kusmeti_settings_v4',
+      SHEET_URL: 'pgi_kusmeti_sheet_url_v4',
+      DEVICE_OWNER: 'pgi_kusmeti_device_owner_v4',
+      SOUND_MUTED: 'pgi_kusmeti_sound_muted_v4',
+      THEME: 'pgi_kusmeti_theme_v4'
     };
 
-    const MAX_FORTUNES_PER_TEACHER = 3;
+    const MAX_FORTUNES = 3;
+    const DEFAULT_ADMIN_PIN = '2026';
 
-    // =========================================================================
-    // 2. БАЗА ОТ ТОЧНО 105 УНИКАЛНИ УЧИТЕЛСКИ И ИКОНОМИЧЕСКИ КЪСМЕТА
-    // =========================================================================
-    const FORTUNES = [
-      // Икономически намигвания (1 - 20)
-      { id: 1, category: "Икономика", emoji: "⚖️", text: "През новата година дебитът на усмивките и кредитът на спокойствието ти винаги ще са в перфектен баланс!" },
-      { id: 2, category: "Икономика", emoji: "📈", text: "Очаква те 100% доходност от сутрешното кафе и нулева инфлация на свободното време!" },
-      { id: 3, category: "Икономика", emoji: "🧾", text: "Настроението ти ще е с 0% ДДС за стрес и 20% бонус за добро настроение всеки ден!" },
-      { id: 4, category: "Икономика", emoji: "🔍", text: "Всеки одит и проверка през годината ще минават без нито една забележка — само с аплодисменти!" },
-      { id: 5, category: "Икономика", emoji: "💰", text: "Инвестицията ти в знанията на учениците ще донесе най-високите дивиденти — гордост и признателност!" },
-      { id: 6, category: "Икономика", emoji: "📊", text: "Графиката на нервите ти ще остане права линия на ниво „абсолютен дзен“ през цялата учебна година!" },
-      { id: 7, category: "Икономика", emoji: "🏦", text: "Личната ти банка за търпение ще има безлимитен овърдрафт и нулева лихва!" },
-      { id: 8, category: "Икономика", emoji: "💳", text: "Очаква те ДМС, което ще накара банковата ти карта да запее коледни песни!" },
-      { id: 9, category: "Икономика", emoji: "📉", text: "Бюрокрацията и излишните справки ще отбележат рекорден спад от 99%!" },
-      { id: 10, category: "Икономика", emoji: "💎", text: "В актива ти ще влязат само мотивирани ученици, а пасивът на умората ще бъде напълно отписан!" },
-      { id: 11, category: "Икономика", emoji: "🚀", text: "Успехите на класа ти ще растат по-бързо от курс на мечтана акция!" },
-      { id: 12, category: "Икономика", emoji: "🧮", text: "Сметките ти за време винаги ще излизат до минутата — без да оставаш след часовете!" },
-      { id: 13, category: "Икономика", emoji: "🪙", text: "Ще намериш златната формула за перфектен баланс между работа, почивка и пътешествия!" },
-      { id: 14, category: "Икономика", emoji: "📑", text: "Годишният ти отчет за щастие ще завърши с рекордна печалба и без дефицит на сън!" },
-      { id: 15, category: "Икономика", emoji: "🏛️", text: "Бюджетът ти за мечти ще бъде одобрен единодушно и изпълнен на 120%!" },
-      { id: 16, category: "Икономика", emoji: "🤝", text: "Всяка сделка с учениците „тишина за 40 минути“ ще се спазва без предоговаряне!" },
-      { id: 17, category: "Икономика", emoji: "🌍", text: "Очаква те международен проект или екскурзия, за която цялата учителска стая ще говори с усмивка!" },
-      { id: 18, category: "Икономика", emoji: "💼", text: "Професионалният ти авторитет ще бъде най-стабилната валута в гимназията!" },
-      { id: 19, category: "Икономика", emoji: "🎯", text: "Всяка твоя цел ще бъде постигната с минимални разходи на енергия и максимален ефект!" },
-      { id: 20, category: "Икономика", emoji: "✨", text: "Инфлацията на усмивките в класната ти стая ще бъде единствената позволена инфлация!" },
-
-      // Школо, технологии и ксерокс (21 - 35)
-      { id: 21, category: "Технологии", emoji: "💻", text: "Школо ще работи светкавично и никога няма да забива точно в края на срока!" },
-      { id: 22, category: "Технологии", emoji: "🖨️", text: "Училищният ксерокс ще те слуша от първия път и никога няма да дъвче контролните 5 минути преди часа!" },
-      { id: 23, category: "Технологии", emoji: "📶", text: "Интернетът в класната ти стая ще е по-бърз от клюките в коридора!" },
-      { id: 24, category: "Технологии", emoji: "📽️", text: "Проекторът и интерактивната дъска ще се свързват от първия клик — без да викаш системния администратор!" },
-      { id: 25, category: "Технологии", emoji: "🔋", text: "Батерията на лаптопа и на собствената ти енергия никога няма да пада под 80%!" },
-      { id: 26, category: "Технологии", emoji: "📧", text: "Всички презентации и проекти ще се предават навреме — без нито един имейл в 23:59 ч.!" },
-      { id: 27, category: "Технологии", emoji: "📵", text: "Учениците сами ще си прибират телефоните в началото на часа и ще гледат към дъската с интерес!" },
-      { id: 28, category: "Технологии", emoji: "💾", text: "Никога няма да забравиш да натиснеш Save и нито една флашка няма да се губи!" },
-      { id: 29, category: "Технологии", emoji: "🔐", text: "Ще помниш всичките си пароли от първия път — без да натискаш „Забравена парола“!" },
-      { id: 30, category: "Технологии", emoji: "🤖", text: "Технологиите ще ти пестят по 5 часа седмично, които да прекараш с любимите си хора!" },
-      { id: 31, category: "Технологии", emoji: "🖍️", text: "Маркерите за бяла дъска винаги ще пишат наситено и никога няма да са изсъхнали!" },
-      { id: 32, category: "Технологии", emoji: "📎", text: "Ще откриеш тайния склад за безкрайни кламери, листчета и работещи химикалки!" },
-      { id: 33, category: "Технологии", emoji: "🖥️", text: "Нито една таблица в Excel няма да ти размества формулите в последния момент!" },
-      { id: 34, category: "Технологии", emoji: "🎧", text: "Всички онлайн срещи и обучения ще минават гладко, кратко и без „Чувате ли ме?“!" },
-      { id: 35, category: "Технологии", emoji: "⚡", text: "Токът и Wi-Fi ще бъдат твои най-верни съюзници през цялата учебна година!" },
-
-      // Кафе, учителска стая и колеги (36 - 50)
-      { id: 36, category: "Учителска стая", emoji: "☕", text: "Кафето в учителската стая ще е винаги горещо, ароматно и с магическа сила за 7 часа наред!" },
-      { id: 37, category: "Учителска стая", emoji: "🧁", text: "В учителската стая винаги ще има повод за почерпка с домашни сладкиши и много смях!" },
-      { id: 38, category: "Учителска стая", emoji: "🌞", text: "Заместванията тази година ще те подминават отдалеч като дъждовен облак в слънчев ден!" },
-      { id: 39, category: "Учителска стая", emoji: "📅", text: "Очаква те идеално седмично разписание — без „прозорци“ и без първи час в понеделник!" },
-      { id: 40, category: "Учителска стая", emoji: "🤝", text: "Колегите винаги ще те подкрепят с усмивка, разбиране и точно навременна шега!" },
-      { id: 41, category: "Учителска стая", emoji: "🌡️", text: "Климатикът в стаята ти ще духа идеално — топло през януари и прохладно през юни!" },
-      { id: 42, category: "Учителска стая", emoji: "🪑", text: "Любимото ти място в учителската стая винаги ще те чака свободно и удобно!" },
-      { id: 43, category: "Учителска стая", emoji: "🍪", text: "Тайният ти шкаф за шоколад и бисквитки никога няма да остава празен!" },
-      { id: 44, category: "Учителска стая", emoji: "😂", text: "Бисерите от контролните тази година ще стигнат за издаване на хумористичен бестселър!" },
-      { id: 45, category: "Учителска стая", emoji: "🌸", text: "Настроението в колектива ще е винаги празнично, задружно и вдъхновяващо!" },
-      { id: 46, category: "Учителска стая", emoji: "🔔", text: "Междучасията ще ти се струват достатъчно дълги, за да си изпиеш кафето на спокойствие!" },
-      { id: 47, category: "Учителска стая", emoji: "🎤", text: "Гласът ти ще е като на оперен певец — никога няма да пресипваш, дори след 6 поредни часа!" },
-      { id: 48, category: "Учителска стая", emoji: "📚", text: "Дежурствата в коридора ще са толкова спокойни, че ще си мислиш, че си в библиотека!" },
-      { id: 49, category: "Учителска стая", emoji: "🎁", text: "Ще получиш мила изненада от колегите точно в деня, в който най-много имаш нужда от нея!" },
-      { id: 50, category: "Учителска стая", emoji: "☕", text: "Втората чаша кафе ще бъде само за удоволствие, а не за оцеляване!" },
-
-      // Класна стая и ученици (51 - 75)
-      { id: 51, category: "Класна стая", emoji: "🐶", text: "Очаква те клас, в който никой не си е „забравил тетрадката“ и кучето не е изяло нито едно домашно!" },
-      { id: 52, category: "Класна стая", emoji: "🤫", text: "Вълшебна тишина ще настъпва в стаята само с едно твое повдигане на вежда!" },
-      { id: 53, category: "Класна стая", emoji: "🖊️", text: "Ще намериш изгубената си червена химикалка... и тя ще пише само шестици!" },
-      { id: 54, category: "Класна стая", emoji: "📝", text: "Никой няма да те попита „Това ще го има ли на контролното?“ 2 минути след като си го обяснил!" },
-      { id: 55, category: "Класна стая", emoji: "✒️", text: "Проверката на контролни ще ти отнема наполовина време, а почеркът на учениците ще е като калиграфия!" },
-      { id: 56, category: "Класна стая", emoji: "🔔", text: "Звънецът ще бие точно когато си приключил последното изречение — нито секунда по-рано!" },
-      { id: 57, category: "Класна стая", emoji: "💛", text: "Ще получиш искрен комплимент от най-тихия ученик, който ще стопли сърцето ти за месеци!" },
-      { id: 58, category: "Класна стая", emoji: "🚪", text: "Никой няма да пита „Може ли до тоалетната?“ в първите 3 минути след междучасието!" },
-      { id: 59, category: "Класна стая", emoji: "🤩", text: "Ще чуваш все по-често магическите думи: „Аааа, вече го разбрах! Много е лесно!“" },
-      { id: 60, category: "Класна стая", emoji: "🧠", text: "Нито един ученик няма да ти каже: „Ама аз учих, просто сега го забравих!“" },
-      { id: 61, category: "Класна стая", emoji: "✨", text: "Очаква те клас, който сам си трие дъската и подрежда чиновете преди да излезе!" },
-      { id: 62, category: "Класна стая", emoji: "🙋", text: "Гора от вдигнати ръце ще те посреща на всеки въпрос — и всички отговори ще са верни!" },
-      { id: 63, category: "Класна стая", emoji: "⏰", text: "Нито един ученик няма да закъснява за първия час с оправданието „автобусът ми избяга“!" },
-      { id: 64, category: "Класна стая", emoji: "🎓", text: "Твоите ученици ще се представят блестящо на матури, олимпиади и състезания!" },
-      { id: 65, category: "Класна стая", emoji: "💡", text: "Ще имаш вдъхновение за най-креативните уроци, за които учениците ще разказват и у дома!" },
-      { id: 66, category: "Класна стая", emoji: "🚌", text: "Очаква те екскурзия с класа, от която всички ще се върнат навреме и без загубени телефони!" },
-      { id: 67, category: "Класна стая", emoji: "🌟", text: "Ще получиш най-голямата награда — блесналите очи на ученици, които си вдъхновил!" },
-      { id: 68, category: "Класна стая", emoji: "📖", text: "Всички учебници ще са на чиновете още преди да си влязъл в стаята!" },
-      { id: 69, category: "Класна стая", emoji: "🎭", text: "Ще имаш железни нерви, златно сърце и безупречен усет за точния момент за шега!" },
-      { id: 70, category: "Класна стая", emoji: "🏆", text: "Класът ти ще спечели първо място в училищно състезание и ще те накара да се гордееш!" },
-      { id: 71, category: "Класна стая", emoji: "🌱", text: "Ще видиш как ученик, на когото си повярвал, постига огромен напредък!" },
-      { id: 72, category: "Класна стая", emoji: "🎨", text: "Всеки проект на учениците ще бъде оригинален, старателен и без „Copy-Paste“ от Уикипедия!" },
-      { id: 73, category: "Класна стая", emoji: "👏", text: "В края на учебната година ще получиш спонтанни аплодисменти от целия клас!" },
-      { id: 74, category: "Класна стая", emoji: "🧭", text: "Всеки твой съвет ще попада точно в целта, а учениците ще те помнят с обич години наред!" },
-      { id: 75, category: "Класна стая", emoji: "💫", text: "Търпението ти ще бъде с размер на Вселената, а усмивката ти ще обезоръжава и най-палавия клас!" },
-
-      // Родители, РУО и документация (76 - 90)
-      { id: 76, category: "Родители и РУО", emoji: "💐", text: "На всяка родителска среща ще чуваш само: „Благодарим Ви, детето обожава Вашия предмет!“" },
-      { id: 77, category: "Родители и РУО", emoji: "📁", text: "Документацията ще се попълва почти сама, а сроковете ще те чакат търпеливо!" },
-      { id: 78, category: "Родители и РУО", emoji: "🏅", text: "Откритият ти урок ще мине толкова блестящо, че комисията от РУО ще поиска да се запише при теб!" },
-      { id: 79, category: "Родители и РУО", emoji: "💬", text: "Родителската група във Viber ще бъде тиха, възпитана и пълна само с благодарности!" },
-      { id: 80, category: "Родители и РУО", emoji: "✅", text: "Всички планове, програми и протоколи ще минават с „Отличен“ от първия път!" },
-      { id: 81, category: "Родители и РУО", emoji: "📞", text: "Телефонът ти никога няма да звъни в неделя вечер за училищни въпроси!" },
-      { id: 82, category: "Родители и РУО", emoji: "🕊️", text: "Всяко недоразумение ще се разрешава с една усмивка и две добри думи!" },
-      { id: 83, category: "Родители и РУО", emoji: "📜", text: "Очаква те заслужена грамота и признание за твоя професионализъм!" },
-      { id: 84, category: "Родители и РУО", emoji: "🛋️", text: "Ще имаш толкова спокойни уикенди, че ще забравиш какво е да проверяваш тетрадки в неделя!" },
-      { id: 85, category: "Родители и РУО", emoji: "🧾", text: "Нито една справка „за вчера“ няма да се появява в петък следобед!" },
-      { id: 86, category: "Родители и РУО", emoji: "🤝", text: "Родителите ще бъдат твои най-добри партньори и ще подкрепят всяка твоя инициатива!" },
-      { id: 87, category: "Родители и РУО", emoji: "📌", text: "Всички бележки за отсъствия ще бъдат подавани навреме и без грешка!" },
-      { id: 88, category: "Родители и РУО", emoji: "🌟", text: "Педагогическите съвети ще бъдат кратки, продуктивни и с усмивка на финала!" },
-      { id: 89, category: "Родители и РУО", emoji: "🎯", text: "Квалификационните ти курсове ще бъдат интересни, полезни и на красиво място!" },
-      { id: 90, category: "Родители и РУО", emoji: "🛡️", text: "Ще имаш невидим щит срещу стреса и излишните притеснения през цялата година!" },
-
-      // Празници, ваканции и лично щастие (91 - 105)
-      { id: 91, category: "Ваканции и празници", emoji: "🏖️", text: "Очаква те ваканция, толкова дълга и релаксираща, че чак ще ти залипсва звънецът (за 5 минути)!" },
-      { id: 92, category: "Ваканции и празници", emoji: "✈️", text: "Очаква те незабравимо пътуване до мечтано място с любимите ти хора!" },
-      { id: 93, category: "Ваканции и празници", emoji: "🌹", text: "На 15 септември и 24 май ще си с най-красивите букети и сърце, пълно с гордост!" },
-      { id: 94, category: "Ваканции и празници", emoji: "❤️", text: "Здравето, любовта и хармонията ще бъдат постоянни гости в дома ти през цялата година!" },
-      { id: 95, category: "Ваканции и празници", emoji: "🌅", text: "Всяка сутрин ще се събуждаш отпочинал/а и с усмивка за новия ден!" },
-      { id: 96, category: "Ваканции и празници", emoji: "🥂", text: "През новата година ще имаш безброй поводи за наздравици и споделена радост!" },
-      { id: 97, category: "Ваканции и празници", emoji: "🎁", text: "Неочакван подарък ще направи един обикновен ден напълно вълшебен!" },
-      { id: 98, category: "Ваканции и празници", emoji: "🏔️", text: "Пролетната и лятната ваканция ще ти донесат слънце, море, планина и пълен релакс!" },
-      { id: 99, category: "Ваканции и празници", emoji: "🎶", text: "Дните ти ще звучат като любима мелодия — с ритъм, лекота и вдъхновение!" },
-      { id: 100, category: "Ваканции и празници", emoji: "📚", text: "Ще имаш достатъчно време за всички книги, филми и хобита, които отлагаш!" },
-      { id: 101, category: "Ваканции и празници", emoji: "🍀", text: "Късметът ще те следва навсякъде — от зелените светофари сутрин до големите житейски мечти!" },
-      { id: 102, category: "Ваканции и празници", emoji: "☀️", text: "Енергията ти ще е на макс от първия учебен ден чак до последния звънец през юни!" },
-      { id: 103, category: "Ваканции и празници", emoji: "🏡", text: "Уют, топлина и много щастливи семейни моменти те очакват през цялата година!" },
-      { id: 104, category: "Ваканции и празници", emoji: "✨", text: "Една твоя съкровена мечта ще се сбъдне по-бързо, отколкото очакваш!" },
-      { id: 105, category: "Ваканции и празници", emoji: "🎉", text: "Нека новата година бъде най-усмихнатата, спокойна и успешна в цялата ти кариера!" }
-    ];
-
-    // =========================================================================
-    // 3. СЪСТОЯНИЕ НА ПРИЛОЖЕНИЕТО
-    // =========================================================================
-    let records = []; // Масив от { normalizedName, name, fortunes: [id1, id2, id3], updatedAt }
+    let records = [];
     let settings = {
-      schoolName: "Професионална гимназия по икономика",
-      wishText: "Весели празници и успешна нова година! Изтегли своите 3 празнични късмета ☕🍎🔔",
-      deviceLockEnabled: true,
-      adminPin: "2026",
-      siteUrl: window.location.href.startsWith('http') ? window.location.href.split('?')[0] : ""
+      schoolName: 'Професионална гимназия по икономика',
+      wishText: 'Весели празници и успешна нова година! Изтегли своите 3 римувани късмета ☕🍎🔔',
+      deviceLock: true,
+      adminPin: DEFAULT_ADMIN_PIN,
+      siteUrl: ''
     };
-
+    let sheetUrl = GOOGLE_SHEET_API_URL;
+    let deviceOwner = '';
     let syncStatus = 'local'; // 'connected' | 'local' | 'error'
     let isSoundMuted = false;
+    let currentTheme = 'chalkboard'; // 'chalkboard' | 'cozy'
     let isCardFlipped = false;
     let isDrawing = false;
     let toastTimeout = null;
     let tvRefreshInterval = null;
     let confirmCallback = null;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
 
-    // =========================================================================
-    // 4. ПОМОЩНИ ФУНКЦИИ ЗА НАСТРОЙКИ И GOOGLE SHEETS URL
-    // =========================================================================
-    function getActiveSheetUrl() {
-      if (GOOGLE_SHEET_API_URL && GOOGLE_SHEET_API_URL.trim().length > 0) {
-        return GOOGLE_SHEET_API_URL.trim();
-      }
-      return (localStorage.getItem(LS_KEYS.SHEET_URL) || "").trim();
+    // Кратък, но напълно работещ списък с римувани учителски късмети
+    const FORTUNES = [
+      { id: 1, emoji: '💰', category: 'Финанси', text: 'Балансът ти ще е на плюс,\nживотът — сладък като мус!' },
+      { id: 2, emoji: '📊', category: 'Икономика', text: 'Дебит, кредит — все едно,\nв портфейла влиза ти злато!' },
+      { id: 3, emoji: '⭐', category: 'Одит', text: 'Одит ще мине без следа,\nв гимназията си звезда!' },
+      { id: 4, emoji: '😄', category: 'Настроение', text: 'Няма ДДС на смеха —\nналива се от сърце в душа!' },
+      { id: 5, emoji: '💻', category: 'Школо', text: 'В „Школо“ няма да забива,\nоценката сама ще си отива!' },
+      { id: 6, emoji: '🖨️', category: 'Офис', text: 'Ксероксът ще те слуша веднага,\nняма да дъвче лист, нито да бяга!' },
+      { id: 7, emoji: '☕', category: 'Кафе', text: 'Кафето сутрин ще е топ,\nс него и денят ти — на галоп!' },
+      { id: 8, emoji: '🎁', category: 'ДМС', text: 'Заплатата с ДМС ще порасне,\nсметката в банката ще заблесне!' },
+      { id: 9, emoji: '👨‍👩‍👧', category: 'Срещи', text: 'На родителска среща — мир и тишина,\nвсички родители ще викат „Ура!“' },
+      { id: 10, emoji: '🔔', category: 'Часове', text: 'По звънеца влизаш с песен,\nвсеки час ще ти е лесен!' },
+      { id: 11, emoji: '⏱️', category: 'Време', text: 'Втори час ще ти се стори като миг,\nще те слушат без да чуеш „тик“!' },
+      { id: 12, emoji: '🖊️', category: 'Класна стая', text: 'Маркерът ще пише без да спира,\nзнанието лесно се намира!' },
+      { id: 13, emoji: '📈', category: 'Успех', text: 'Доходността ти ще е сто процента,\nусмивката ти — чиста рента!' },
+      { id: 14, emoji: '🏆', category: 'Икономика', text: 'Инфлацията ще ти прави поклон,\nв късмета си истински шампион!' },
+      { id: 15, emoji: '🏖️', category: 'Ваканция', text: 'Отпускът ти ще е дълъг и красив,\nна плажа — с коктейл, отпочинал и жив!' },
+      { id: 16, emoji: '📚', category: 'Ученици', text: 'Ученикът сам ще си научи,\nбез да чака някой да го бучи!' },
+      { id: 17, emoji: '📝', category: 'Дневник', text: 'Дневникът без грешки ще се попълва,\nсърцето ти от радост ще се пълни!' },
+      { id: 18, emoji: '✨', category: 'Късмет', text: 'През 2027-ма — нито една забележка,\nживотът ти ще е без тежка грешка!' },
+      { id: 19, emoji: '💎', category: 'Капитал', text: 'Капиталът ти е добро настроение,\nс него печелиш без никакво съмнение!' },
+      { id: 20, emoji: '🎉', category: 'Почивка', text: 'Заседанията кратки ще бъдат тоз сезон,\nтръгваш си навреме с празничен тон!' }
+    ];
+
+    function normalizeName(name) {
+      return (name || '').trim().replace(/\s+/g, ' ').toLowerCase();
     }
 
-    function normalizeName(str) {
-      return (str || "").trim().toLowerCase().replace(/\s+/g, ' ');
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    function playChime() {
+      if (isSoundMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.08);
+          osc.stop(ctx.currentTime + i * 0.08 + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      isSoundMuted = !isSoundMuted;
+      try { localStorage.setItem(LS_KEYS.SOUND_MUTED, String(isSoundMuted)); } catch (e) {}
+      const icon = document.getElementById('sound-icon');
+      if (icon) icon.textContent = isSoundMuted ? '🔇' : '🔊';
+      showToast(isSoundMuted ? 'Звукът е изключен 🔇' : 'Звукът е включен 🔊');
+    }
+
+    function saveLocalRecords() {
+      try { localStorage.setItem(LS_KEYS.RECORDS, JSON.stringify(records)); } catch (e) {}
     }
 
     function loadLocalState() {
@@ -790,498 +832,228 @@
         if (savedRecs) records = JSON.parse(savedRecs);
 
         const savedSettings = localStorage.getItem(LS_KEYS.SETTINGS);
-        if (savedSettings) {
-          settings = { ...settings, ...JSON.parse(savedSettings) };
-        }
+        if (savedSettings) settings = { ...settings, ...JSON.parse(savedSettings) };
 
+        const savedSheetUrl = localStorage.getItem(LS_KEYS.SHEET_URL);
+        if (savedSheetUrl) sheetUrl = savedSheetUrl;
+
+        deviceOwner = localStorage.getItem(LS_KEYS.DEVICE_OWNER) || '';
         isSoundMuted = localStorage.getItem(LS_KEYS.SOUND_MUTED) === 'true';
-      } catch (e) {
-        console.error('Грешка при зареждане от localStorage:', e);
-      }
-    }
 
-    function saveLocalRecords() {
-      try {
-        localStorage.setItem(LS_KEYS.RECORDS, JSON.stringify(records));
-      } catch (e) {
-        console.error('Грешка при запис в localStorage:', e);
-      }
-    }
-
-    function saveLocalSettings() {
-      try {
-        localStorage.setItem(LS_KEYS.SETTINGS, JSON.stringify(settings));
+        const savedTheme = localStorage.getItem(LS_KEYS.THEME);
+        if (savedTheme === 'cozy' || savedTheme === 'chalkboard') {
+          currentTheme = savedTheme;
+        }
       } catch (e) {}
     }
 
-    // =========================================================================
-    // 5. GOOGLE SHEETS API (GET & POST БЕЗ CORS PREFLIGHT)
-    // =========================================================================
-    function updateSyncStatusUI(status) {
-      syncStatus = status;
-      const miniDot = document.getElementById('sync-mini-dot');
-      const miniText = document.getElementById('sync-mini-text');
-      const adminBadge = document.getElementById('admin-sync-badge');
-
-      if (status === 'connected') {
-        miniDot.textContent = '🟢';
-        miniText.textContent = 'Google Таблица';
-        adminBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40';
-        adminBadge.textContent = '🟢 Свързано с Google Таблица';
-      } else if (status === 'error') {
-        miniDot.textContent = '🔴';
-        miniText.textContent = 'Грешка с таблицата';
-        adminBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-200 border border-red-400/40';
-        adminBadge.textContent = '🔴 Грешка при връзка с таблицата';
-      } else {
-        miniDot.textContent = '🟡';
-        miniText.textContent = 'Локален режим';
-        adminBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-yellow-500/20 text-yellow-200 border border-yellow-400/40';
-        adminBadge.textContent = '🟡 Локален режим (без Google Таблица)';
-      }
-    }
-
-    async function fetchRecordsFromSheet(showNotification = false) {
-      const url = getActiveSheetUrl();
-      if (!url) {
-        updateSyncStatusUI('local');
-        return false;
-      }
-
-      try {
-        const res = await fetch(url, { method: 'GET' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-
-        if (data && data.status === 'ok' && Array.isArray(data.records)) {
-          records = data.records.map(r => ({
-            normalizedName: r.normalizedName || normalizeName(r.name),
-            name: r.name || '',
-            fortunes: Array.isArray(r.fortunes) ? r.fortunes.map(Number) : [],
-            updatedAt: r.updatedAt || new Date().toISOString()
-          }));
-          saveLocalRecords();
-          updateSyncStatusUI('connected');
-          updateTeacherUI();
-          renderAdminRecords();
-          if (!document.getElementById('tv-overlay').classList.contains('hidden')) {
-            renderTvMode();
-          }
-          if (showNotification) showToast('Данните са обновени от Google Таблицата! 🟢');
-          return true;
-        } else {
-          throw new Error('Невалиден формат от Google Таблицата');
-        }
-      } catch (err) {
-        console.error('Грешка при четене от Google Таблица:', err);
-        updateSyncStatusUI('error');
-        if (showNotification) showToast('Грешка при връзка с Google Таблицата! 🔴');
-        return false;
-      }
-    }
-
-    async function postToSheet(payload) {
-      const url = getActiveSheetUrl();
-      if (!url) {
-        updateSyncStatusUI('local');
-        return false;
-      }
-
-      try {
-        // ЗАДЪЛЖИТЕЛНО text/plain;charset=utf-8 за избягване на CORS preflight в Google Apps Script
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        if (data && data.status === 'ok') {
-          updateSyncStatusUI('connected');
-          return true;
-        }
-        throw new Error('Грешка в отговора');
-      } catch (err) {
-        console.error('Грешка при запис в Google Таблица:', err);
-        updateSyncStatusUI('error');
-        return false;
-      }
-    }
-
-    // =========================================================================
-    // 6. ЗВУКОВИ ЕФЕКТИ (WEB AUDIO API)
-    // =========================================================================
-    let audioCtx = null;
-
-    function playFestiveChime() {
-      if (isSoundMuted) return;
-      try {
-        if (!audioCtx) {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioContext();
-        }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
-        const now = audioCtx.currentTime;
-
-        notes.forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-
-          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.08 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.45);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + idx * 0.08);
-          osc.stop(now + idx * 0.08 + 0.5);
-        });
-      } catch (e) {}
-    }
-
-    function toggleSound() {
-      isSoundMuted = !isSoundMuted;
-      localStorage.setItem(LS_KEYS.SOUND_MUTED, String(isSoundMuted));
-      document.getElementById('sound-icon').textContent = isSoundMuted ? '🔇' : '🔊';
-      showToast(isSoundMuted ? 'Звукът е изключен 🔇' : 'Звукът е включен 🔊');
-    }
-
-    // =========================================================================
-    // 7. ОСНОВНА ЛОГИКА ЗА УЧИТЕЛЯ (ИМЕ, ЗАКЛЮЧВАНЕ, 3 КЪСМЕТА)
-    // =========================================================================
     function applySchoolBranding() {
-      document.getElementById('header-school-name').textContent = settings.schoolName;
-      document.getElementById('header-wish-text').textContent = settings.wishText;
-      document.getElementById('card-footer-school').textContent = settings.schoolName;
-      document.getElementById('footer-school-text').textContent = settings.schoolName;
-      document.getElementById('tv-school-name').textContent = settings.schoolName;
-      document.getElementById('poster-school-name').textContent = settings.schoolName;
-      document.getElementById('poster-wish-text').textContent = settings.wishText;
-      document.title = `Учителски късмети — ${settings.schoolName}`;
+      const s = settings.schoolName || 'Професионална гимназия по икономика';
+      const w = settings.wishText || 'Весели празници и успешна нова година!';
+      ['header-school-name', 'card-footer-school', 'footer-school-text', 'tv-school-name', 'poster-school-name'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = s;
+      });
+      const hw = document.getElementById('header-wish-text');
+      if (hw) hw.textContent = w;
+      const pw = document.getElementById('poster-wish-text');
+      if (pw) pw.textContent = w;
+    }
+
+    function getCurrentTeacherName() {
+      const input = document.getElementById('teacher-name');
+      return input ? input.value.trim().replace(/\s+/g, ' ') : '';
+    }
+
+    function getCurrentTeacherRecord() {
+      const norm = normalizeName(getCurrentTeacherName());
+      if (!norm) return null;
+      return records.find(r => r.normalizedName === norm) || null;
     }
 
     function checkDeviceLock() {
       const input = document.getElementById('teacher-name');
       const notice = document.getElementById('device-lock-notice');
-      const savedOwner = localStorage.getItem(LS_KEYS.DEVICE_OWNER);
-
-      if (settings.deviceLockEnabled && savedOwner) {
-        input.value = savedOwner;
+      if (!input) return;
+      if (settings.deviceLock && deviceOwner) {
+        const ownerRec = records.find(r => r.normalizedName === deviceOwner);
+        input.value = ownerRec ? ownerRec.name : deviceOwner;
         input.readOnly = true;
-        input.classList.add('opacity-80', 'cursor-not-allowed');
-        notice.classList.remove('hidden');
+        if (notice) notice.classList.remove('hidden');
       } else {
         input.readOnly = false;
-        input.classList.remove('opacity-80', 'cursor-not-allowed');
-        notice.classList.add('hidden');
+        if (notice) notice.classList.add('hidden');
       }
-    }
-
-    function getCurrentTeacherRecord() {
-      const rawName = document.getElementById('teacher-name').value.trim();
-      const norm = normalizeName(rawName);
-      if (norm.length < 2) return null;
-      return records.find(r => r.normalizedName === norm) || null;
     }
 
     function updateTeacherUI() {
-      const rawName = document.getElementById('teacher-name').value.trim();
-      const isValid = rawName.length >= 2;
+      const name = getCurrentTeacherName();
+      const valid = name.length >= 2;
       const rec = getCurrentTeacherRecord();
-      const drawnIds = rec ? rec.fortunes : [];
-      const count = drawnIds.length;
+      const count = rec ? rec.fortunes.length : 0;
 
-      // Статус на заключване
       const lockBadge = document.getElementById('lock-status-badge');
       const frontIcon = document.getElementById('front-icon');
       const frontTitle = document.getElementById('front-title');
-      const frontSubtitle = document.getElementById('front-subtitle');
+      const frontSub = document.getElementById('front-subtitle');
       const btnDrawIcon = document.getElementById('btn-draw-icon');
       const btnDrawLabel = document.getElementById('btn-draw-label');
-      const btnDraw = document.getElementById('btn-draw');
-      const nameError = document.getElementById('name-error');
+      const slotsCounter = document.getElementById('slots-counter');
 
-      if (isValid) {
-        nameError.classList.add('hidden');
-        lockBadge.textContent = '🔓 Отключено';
-        lockBadge.className = 'text-xs font-bold text-goldLight';
-        document.getElementById('card-teacher-label').textContent = `✨ За ${rawName} ✨`;
-
-        if (count >= MAX_FORTUNES_PER_TEACHER) {
-          frontIcon.textContent = '🎉';
-          frontTitle.textContent = `Браво, ${rawName}!`;
-          frontSubtitle.textContent = 'Вече изтегли всичките си 3 празнични късмета. Виж ги по-долу!';
-          btnDrawIcon.textContent = '✅';
-          btnDrawLabel.textContent = 'Изтегли всички 3 късмета!';
-          btnDraw.disabled = true;
-          btnDraw.classList.add('opacity-60', 'cursor-not-allowed');
-        } else {
-          frontIcon.textContent = '🎁';
-          frontTitle.textContent = `Здравей, ${rawName}!`;
-          frontSubtitle.textContent = `Имаш право на още ${MAX_FORTUNES_PER_TEACHER - count} ${MAX_FORTUNES_PER_TEACHER - count === 1 ? 'късмет' : 'късмета'}. Кликни, за да теглиш!`;
-          btnDrawIcon.textContent = '✨';
-          btnDrawLabel.textContent = count === 0 ? `Изтегли късмет №1 за ${rawName}` : `Изтегли късмет №${count + 1} (${MAX_FORTUNES_PER_TEACHER - count} остават)`;
-          btnDraw.disabled = false;
-          btnDraw.classList.remove('opacity-60', 'cursor-not-allowed');
-        }
-      } else {
-        lockBadge.textContent = '🔒 Заключено';
-        lockBadge.className = 'text-xs font-bold text-cream/70';
-        frontIcon.textContent = '🔒';
-        frontTitle.textContent = 'Въведи името си';
-        frontSubtitle.textContent = 'Напиши името си в полето по-горе, за да отключиш своите 3 коледно-новогодишни късмета!';
-        btnDrawIcon.textContent = '🔒';
-        btnDrawLabel.textContent = 'Въведи име, за да теглиш';
-        btnDraw.disabled = false;
-        btnDraw.classList.remove('opacity-60', 'cursor-not-allowed');
-      }
-
-      // 3 звездички-слота
-      for (let i = 1; i <= 3; i++) {
+      for (let i = 1; i <= MAX_FORTUNES; i++) {
         const slot = document.getElementById(`slot-${i}`);
-        if (i <= count) {
-          slot.classList.remove('opacity-30');
-          slot.classList.add('opacity-100', 'scale-110');
-        } else {
-          slot.classList.add('opacity-30');
-          slot.classList.remove('opacity-100', 'scale-110');
+        if (slot) {
+          slot.classList.toggle('opacity-30', i > count);
+          slot.classList.toggle('scale-110', i <= count);
         }
       }
-      document.getElementById('slots-counter').textContent = `${count} / ${MAX_FORTUNES_PER_TEACHER}`;
+      if (slotsCounter) slotsCounter.textContent = `${count} / ${MAX_FORTUNES}`;
 
-      // Секция „Твоите изтеглени късмети“
-      const mySec = document.getElementById('my-fortunes-section');
-      const myList = document.getElementById('my-fortunes-list');
-
-      if (isValid && count > 0) {
-        mySec.classList.remove('hidden');
-        myList.innerHTML = drawnIds.map((id, idx) => {
-          const f = FORTUNES.find(item => item.id === id);
-          if (!f) return '';
-          return `
-            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-chalkboard border border-gold/25">
-              <div class="w-10 h-10 rounded-xl bg-bordeaux/80 text-2xl flex items-center justify-center shrink-0">
-                ${f.emoji}
-              </div>
-              <div class="flex-1">
-                <div class="flex items-center gap-2 mb-0.5">
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-goldLight">Късмет ${idx + 1}</span>
-                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-chalkboardDark text-cream/70">${f.category}</span>
-                </div>
-                <p class="text-sm sm:text-base text-cream/95 leading-snug">${f.text}</p>
-              </div>
-            </div>
-          `;
-        }).join('');
+      if (!valid) {
+        if (lockBadge) lockBadge.textContent = '🔒 Заключено';
+        if (frontIcon) frontIcon.textContent = '🔒';
+        if (frontTitle) frontTitle.textContent = 'Въведи името си';
+        if (frontSub) frontSub.textContent = 'Напиши името си по-горе, за да отключиш своите 3 римувани късмета!';
+        if (btnDrawIcon) btnDrawIcon.textContent = '🔒';
+        if (btnDrawLabel) btnDrawLabel.textContent = 'Въведи име, за да теглиш';
+      } else if (count >= MAX_FORTUNES) {
+        if (lockBadge) lockBadge.textContent = '🎉 Готово (3/3)';
+        if (frontIcon) frontIcon.textContent = '🎁';
+        if (frontTitle) frontTitle.textContent = 'Изтегли всички 3!';
+        if (frontSub) frontSub.textContent = 'Вече имаш своите 3 късмета — виж ги по-долу и ги сподели!';
+        if (btnDrawIcon) btnDrawIcon.textContent = '✨';
+        if (btnDrawLabel) btnDrawLabel.textContent = 'Изтеглихте всички 3 късмета';
       } else {
-        mySec.classList.add('hidden');
+        if (lockBadge) lockBadge.textContent = '🔓 Отключено';
+        if (frontIcon) frontIcon.textContent = '🎴';
+        if (frontTitle) frontTitle.textContent = `Готово, ${name.split(' ')[0]}!`;
+        if (frontSub) frontSub.textContent = `Натисни тук, за да изтеглиш късмет №${count + 1} от ${MAX_FORTUNES}.`;
+        if (btnDrawIcon) btnDrawIcon.textContent = '🎲';
+        if (btnDrawLabel) btnDrawLabel.textContent = `Изтегли късмет (${count + 1}/${MAX_FORTUNES})`;
+      }
+
+      const section = document.getElementById('my-fortunes-section');
+      const list = document.getElementById('my-fortunes-list');
+      if (section && list) {
+        if (rec && rec.fortunes.length > 0) {
+          section.classList.remove('hidden');
+          list.innerHTML = rec.fortunes.map((id, idx) => {
+            const f = FORTUNES.find(item => item.id === id);
+            if (!f) return '';
+            return `
+              <div class="p-3.5 rounded-2xl bg-board/90 border border-gold/30 flex items-start gap-3">
+                <span class="text-2xl shrink-0">${f.emoji}</span>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-goldLight">Късмет №${idx + 1} • ${escapeHtml(f.category)}</div>
+                  <p class="text-sm sm:text-base font-bold text-cream whitespace-pre-line mt-0.5">${escapeHtml(f.text)}</p>
+                </div>
+              </div>`;
+          }).join('');
+        } else {
+          section.classList.add('hidden');
+          list.innerHTML = '';
+        }
       }
     }
 
-    async function drawFortune() {
+    function drawFortune() {
       if (isDrawing) return;
+      const name = getCurrentTeacherName();
+      const errEl = document.getElementById('name-error');
+      const namePanel = document.getElementById('name-panel');
 
-      const input = document.getElementById('teacher-name');
-      const rawName = input.value.trim();
-      const norm = normalizeName(rawName);
-
-      // Проверка за задължително име
-      if (norm.length < 2) {
-        const panel = document.getElementById('name-panel');
-        document.getElementById('name-error').classList.remove('hidden');
-        panel.classList.remove('animate-shake');
-        void panel.offsetWidth;
-        panel.classList.add('animate-shake');
-        input.focus();
+      if (name.length < 2) {
+        if (errEl) errEl.classList.remove('hidden');
+        if (namePanel) {
+          namePanel.classList.add('ring-2', 'ring-red-400');
+          setTimeout(() => namePanel.classList.remove('ring-2', 'ring-red-400'), 700);
+        }
+        const input = document.getElementById('teacher-name');
+        if (input) input.focus();
+        showToast('Моля, въведете името си първо! 🔒');
         return;
       }
+      if (errEl) errEl.classList.add('hidden');
 
-      // Проверка за лимит от 3 късмета
+      const norm = normalizeName(name);
       let rec = records.find(r => r.normalizedName === norm);
-      if (rec && rec.fortunes.length >= MAX_FORTUNES_PER_TEACHER) {
-        showToast('Вече изтегли всичките си 3 късмета! 🎉');
+      if (rec && rec.fortunes.length >= MAX_FORTUNES) {
+        showToast('Вече сте изтеглили и 3-те си късмета! 🎁');
         return;
       }
+
+      const usedIds = rec ? rec.fortunes : [];
+      const available = FORTUNES.filter(f => !usedIds.includes(f.id));
+      if (available.length === 0) return;
 
       isDrawing = true;
+      const picked = available[Math.floor(Math.random() * available.length)];
+      const nowStr = new Date().toLocaleString('bg-BG');
 
-      // Избор на уникален късмет, който учителят още не е теглил
-      const alreadyDrawn = rec ? new Set(rec.fortunes) : new Set();
-      const pool = FORTUNES.filter(f => !alreadyDrawn.has(f.id));
-      const selected = pool[Math.floor(Math.random() * pool.length)];
+      if (!rec) {
+        rec = { normalizedName: norm, name, fortunes: [picked.id], updatedAt: nowStr };
+        records.push(rec);
+      } else {
+        rec.name = name;
+        rec.fortunes.push(picked.id);
+        rec.updatedAt = nowStr;
+      }
 
-      // Заключване на устройството за този учител (ако е включено)
-      if (settings.deviceLockEnabled && !localStorage.getItem(LS_KEYS.DEVICE_OWNER)) {
-        localStorage.setItem(LS_KEYS.DEVICE_OWNER, rawName);
+      if (settings.deviceLock && !deviceOwner) {
+        deviceOwner = norm;
+        try { localStorage.setItem(LS_KEYS.DEVICE_OWNER, norm); } catch (e) {}
         checkDeviceLock();
       }
 
-      // Обновяване на записа локално
-      const nowIso = new Date().toISOString();
-      if (!rec) {
-        rec = {
-          normalizedName: norm,
-          name: rawName,
-          fortunes: [selected.id],
-          updatedAt: nowIso
-        };
-        records.unshift(rec);
-      } else {
-        rec.name = rawName;
-        rec.fortunes.push(selected.id);
-        rec.updatedAt = nowIso;
-      }
-
       saveLocalRecords();
+      postToSheet({ action: 'save', normalizedName: rec.normalizedName, name: rec.name, fortunes: rec.fortunes, updatedAt: rec.updatedAt });
 
-      // Анимация на картата
       const card = document.getElementById('fortune-card');
-      const wrap = document.getElementById('fortune-content-wrap');
-      document.getElementById('card-category-badge').textContent = `${selected.category} • №${selected.id}`;
-      document.getElementById('fortune-emoji').textContent = selected.emoji;
-      document.getElementById('fortune-text').textContent = selected.text;
+      const badge = document.getElementById('card-category-badge');
+      const teacherLabel = document.getElementById('card-teacher-label');
+      const emojiEl = document.getElementById('fortune-emoji');
+      const textEl = document.getElementById('fortune-text');
 
-      if (!isCardFlipped) {
-        card.classList.add('is-flipped');
+      if (badge) badge.textContent = `Късмет №${rec.fortunes.length} • ${picked.category}`;
+      if (teacherLabel) teacherLabel.textContent = `✨ ${rec.name} ✨`;
+      if (emojiEl) emojiEl.textContent = picked.emoji;
+      if (textEl) textEl.textContent = picked.text;
+
+      if (card) {
+        card.style.transform = 'rotateY(180deg)';
         isCardFlipped = true;
-      } else {
-        wrap.classList.remove('animate-pop');
-        void wrap.offsetWidth;
-        wrap.classList.add('animate-pop');
       }
 
-      playFestiveChime();
+      playChime();
       launchConfetti();
       updateTeacherUI();
-      renderAdminRecords();
-
-      // Изпращане към Google Таблицата на заден план
-      postToSheet({
-        action: 'save',
-        normalizedName: rec.normalizedName,
-        name: rec.name,
-        fortunes: rec.fortunes,
-        updatedAt: rec.updatedAt
-      });
-
       setTimeout(() => { isDrawing = false; }, 500);
     }
 
-    // =========================================================================
-    // 8. КОПИРАНЕ И ГЕНЕРИРАНЕ НА ПРАЗНИЧНА PNG КАРТИЧКА (1080x1350)
-    // =========================================================================
     function copyMyFortunes() {
       const rec = getCurrentTeacherRecord();
       if (!rec || rec.fortunes.length === 0) return;
-
-      const lines = rec.fortunes.map((id, idx) => {
-        const f = FORTUNES.find(item => item.id === id);
-        return f ? `${idx + 1}. ${f.emoji} ${f.text}` : '';
-      }).filter(Boolean);
-
-      const text = `🎄 Учителски късмети — ${settings.schoolName}\n👩‍🏫 ${rec.name}:\n\n${lines.join('\n\n')}\n\n✨ Весели празници!`;
-
+      const lines = [
+        `🎄 ${settings.schoolName} — Учителски късмети`,
+        `👩‍🏫 ${rec.name}`,
+        ''
+      ];
+      rec.fortunes.forEach((id, i) => {
+        const f = FORTUNES.find(x => x.id === id);
+        if (f) lines.push(`${i + 1}. ${f.emoji} ${f.text.replace(/\n/g, ' ')}`);
+      });
+      const text = lines.join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
       try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
         document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('Копирано! Готово за Viber / Messenger 📋✨');
+        showToast('Късметите са копирани! 📋');
       } catch (e) {
         showToast('Неуспешно копиране.');
       }
-    }
-
-    function downloadFortuneCard() {
-      const rec = getCurrentTeacherRecord();
-      if (!rec || rec.fortunes.length === 0) return;
-
-      const canvas = document.createElement('canvas');
-      canvas.width = 1080;
-      canvas.height = 1350;
-      const ctx = canvas.getContext('2d');
-
-      // Фон класна дъска
-      const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
-      grad.addColorStop(0, '#1b3a2f');
-      grad.addColorStop(1, '#10241d');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 1350);
-
-      // Златна рамка
-      ctx.strokeStyle = '#f4c430';
-      ctx.lineWidth = 10;
-      ctx.strokeRect(36, 36, 1008, 1278);
-
-      ctx.strokeStyle = 'rgba(244, 196, 48, 0.35)';
-      ctx.setLineDash([14, 10]);
-      ctx.lineWidth = 3;
-      ctx.strokeRect(58, 58, 964, 1234);
-      ctx.setLineDash([]);
-
-      // Име на училището
-      ctx.fillStyle = '#fce38a';
-      ctx.font = 'bold 30px Nunito, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`🎄 ${settings.schoolName} ✨`, 540, 125);
-
-      // Заглавие
-      ctx.fillStyle = '#fdf8ee';
-      ctx.font = 'bold 58px Comfortaa, sans-serif';
-      ctx.fillText('Учителски късмети', 540, 200);
-
-      // Име на учителя
-      ctx.fillStyle = '#8b1e3f';
-      roundRect(ctx, 200, 235, 680, 74, 37, true, false);
-      ctx.strokeStyle = '#f4c430';
-      ctx.lineWidth = 3;
-      roundRect(ctx, 200, 235, 680, 74, 37, false, true);
-
-      ctx.fillStyle = '#fdf8ee';
-      ctx.font = 'bold 34px Nunito, sans-serif';
-      ctx.fillText(`👩‍🏫 ${rec.name}`, 540, 284);
-
-      // 3-те късмета
-      let startY = 365;
-      rec.fortunes.forEach((id, idx) => {
-        const f = FORTUNES.find(item => item.id === id);
-        if (!f) return;
-
-        ctx.fillStyle = 'rgba(253, 248, 238, 0.96)';
-        roundRect(ctx, 90, startY, 900, 255, 28, true, false);
-
-        ctx.fillStyle = '#8b1e3f';
-        ctx.font = 'bold 24px Nunito, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(`${f.emoji}  КЪСМЕТ №${idx + 1} • ${f.category.toUpperCase()}`, 130, startY + 52);
-
-        ctx.fillStyle = '#122921';
-        ctx.font = 'bold 30px Nunito, sans-serif';
-        wrapCanvasText(ctx, f.text, 130, startY + 105, 820, 42);
-
-        startY += 290;
-      });
-
-      // Футър
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#fce38a';
-      ctx.font = 'bold 28px Nunito, sans-serif';
-      ctx.fillText('❄️ Честита Нова Година и успешна учебна година! ❄️', 540, 1260);
-
-      // Изтегляне
-      const link = document.createElement('a');
-      link.download = `kusmeti-${rec.normalizedName.replace(/\s+/g, '-')}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('Картичката е запазена! Готова за споделяне 🖼️✨');
+      document.body.removeChild(ta);
     }
 
     function roundRect(ctx, x, y, w, h, r, fill, stroke) {
@@ -1301,8 +1073,7 @@
       let line = '';
       for (let n = 0; n < words.length; n++) {
         const testLine = line + words[n] + ' ';
-        const metrics = ctx.measureText(testLine);
-        if (metrics.width > maxWidth && n > 0) {
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
           ctx.fillText(line.trim(), x, y);
           line = words[n] + ' ';
           y += lineHeight;
@@ -1313,411 +1084,453 @@
       ctx.fillText(line.trim(), x, y);
     }
 
-    // =========================================================================
-    // 9. АДМИН ПАНЕЛ (ПИН, GOOGLE SHEETS, СПИСЪК, CSV, QR, TV РЕЖИМ)
-    // =========================================================================
-    function openAdminModal() {
-      document.getElementById('admin-modal').classList.remove('hidden');
-      document.getElementById('admin-pin-input').value = '';
-      document.getElementById('admin-pin-error').classList.add('hidden');
-      document.getElementById('admin-pin-screen').classList.remove('hidden');
-      document.getElementById('admin-content').classList.add('hidden');
-      setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
-    }
-
-    function closeAdminModal() {
-      document.getElementById('admin-modal').classList.add('hidden');
-    }
-
-    function verifyAdminPin() {
-      const entered = document.getElementById('admin-pin-input').value.trim();
-      if (entered === settings.adminPin) {
-        document.getElementById('admin-pin-screen').classList.add('hidden');
-        document.getElementById('admin-content').classList.remove('hidden');
-        populateAdminFields();
-        renderAdminRecords();
-      } else {
-        document.getElementById('admin-pin-error').classList.remove('hidden');
-      }
-    }
-
-    function populateAdminFields() {
-      document.getElementById('admin-sheet-url').value = getActiveSheetUrl();
-      document.getElementById('admin-school-input').value = settings.schoolName;
-      document.getElementById('admin-wish-input').value = settings.wishText;
-      document.getElementById('admin-device-lock-toggle').checked = settings.deviceLockEnabled;
-      document.getElementById('admin-site-url').value = settings.siteUrl || (window.location.href.startsWith('http') ? window.location.href.split('?')[0] : '');
-      updateQrPreview();
-      updateSyncStatusUI(syncStatus);
-    }
-
-    function saveSheetUrl() {
-      const url = document.getElementById('admin-sheet-url').value.trim();
-      localStorage.setItem(LS_KEYS.SHEET_URL, url);
-      if (!url) {
-        updateSyncStatusUI('local');
-        showToast('Преминахте в локален режим 🟡');
-      } else {
-        showToast('URL е запазен! Проверявам връзката...');
-        fetchRecordsFromSheet(true);
-      }
-    }
-
-    async function testSheetConnection() {
-      const url = document.getElementById('admin-sheet-url').value.trim();
-      if (!url) {
-        showToast('Моля, първо постави Web App URL! 🟡');
-        return;
-      }
-      localStorage.setItem(LS_KEYS.SHEET_URL, url);
-      await fetchRecordsFromSheet(true);
-    }
-
-    async function refreshFromSheet(showNotif) {
-      await fetchRecordsFromSheet(showNotif);
-    }
-
-    function renderAdminRecords() {
-      const list = document.getElementById('admin-records-list');
-      const query = (document.getElementById('admin-search')?.value || '').trim().toLowerCase();
-
-      const totalFortunes = records.reduce((acc, r) => acc + (r.fortunes?.length || 0), 0);
-      document.getElementById('admin-stats-text').textContent = `${records.length} учители • ${totalFortunes} изтеглени късмета`;
-
-      const filtered = records.filter(r => {
-        if (!query) return true;
-        if (r.name.toLowerCase().includes(query)) return true;
-        return r.fortunes.some(id => {
-          const f = FORTUNES.find(item => item.id === id);
-          return f && f.text.toLowerCase().includes(query);
-        });
-      });
-
-      if (filtered.length === 0) {
-        list.innerHTML = `<div class="text-center py-6 text-sm text-cream/60">Все още няма записани учители.</div>`;
-        return;
-      }
-
-      list.innerHTML = filtered.map(r => {
-        const itemsHtml = r.fortunes.map((id, i) => {
-          const f = FORTUNES.find(item => item.id === id);
-          return f ? `<li class="text-xs text-cream/85"><span class="text-goldLight font-bold">${i + 1}.</span> ${f.emoji} ${f.text}</li>` : '';
-        }).join('');
-
-        return `
-          <div class="p-3.5 rounded-xl bg-chalkboardDark border border-cream/15">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <div class="font-bold text-goldLight text-sm">${escapeHtml(r.name)} <span class="text-xs text-cream/60 font-normal">(${r.fortunes.length}/3)</span></div>
-              <button onclick="confirmDeleteRecord('${encodeURIComponent(r.normalizedName)}', '${encodeURIComponent(r.name)}')"
-                class="px-2.5 py-1 rounded-lg bg-red-800/60 hover:bg-red-600 text-white text-xs font-bold transition-colors">
-                Изтрий
-              </button>
-            </div>
-            <ul class="space-y-1">${itemsHtml}</ul>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function confirmDeleteRecord(encodedNorm, encodedName) {
-      const norm = decodeURIComponent(encodedNorm);
-      const name = decodeURIComponent(encodedName);
-      openConfirmModal(
-        'Изтриване на запис',
-        `Сигурни ли сте, че искате да изтриете късметите на ${name}?`,
-        async () => {
-          records = records.filter(r => r.normalizedName !== norm);
-          saveLocalRecords();
-          renderAdminRecords();
-          updateTeacherUI();
-          await postToSheet({ action: 'delete', normalizedName: norm });
-          showToast(`Записът на ${name} е изтрит.`);
-        }
-      );
-    }
-
-    function confirmClearAll() {
-      openConfirmModal(
-        'Нулиране на всички данни',
-        'Това ще изтрие всички изтеглени късмети локално и в Google Таблицата. Продължавате ли?',
-        async () => {
-          records = [];
-          saveLocalRecords();
-          localStorage.removeItem(LS_KEYS.DEVICE_OWNER);
-          checkDeviceLock();
-          renderAdminRecords();
-          updateTeacherUI();
-          await postToSheet({ action: 'clear' });
-          showToast('Всички данни са нулирани! 🔄');
-        }
-      );
-    }
-
-    function exportCsv() {
-      if (records.length === 0) {
-        showToast('Няма данни за експорт.');
-        return;
-      }
-      const headers = ['Име на учител', 'Късмет 1', 'Късмет 2', 'Късмет 3', 'Последна промяна'];
-      const rows = records.map(r => {
-        const fTexts = [0, 1, 2].map(idx => {
-          const id = r.fortunes[idx];
-          const f = FORTUNES.find(item => item.id === id);
-          return f ? `${f.emoji} ${f.text}` : '';
-        });
-        return [r.name, ...fTexts, r.updatedAt || ''].map(val => `"${String(val).replace(/"/g, '""')}"`).join(',');
-      });
-
-      // UTF-8 BOM за коректно отваряне на кирилица в Excel
-      const csvContent = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'uchitelski-kusmeti.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('CSV файлът е изтеглен! 📥');
-    }
-
-    function saveGeneralSettings() {
-      settings.schoolName = document.getElementById('admin-school-input').value.trim() || "Професионална гимназия по икономика";
-      settings.wishText = document.getElementById('admin-wish-input').value.trim() || "Весели празници!";
-      settings.deviceLockEnabled = document.getElementById('admin-device-lock-toggle').checked;
-      settings.siteUrl = document.getElementById('admin-site-url').value.trim();
-      saveLocalSettings();
-      applySchoolBranding();
-      checkDeviceLock();
-      showToast('Настройките са запазени! 💾');
-    }
-
-    function unlockCurrentDevice() {
-      localStorage.removeItem(LS_KEYS.DEVICE_OWNER);
-      document.getElementById('teacher-name').value = '';
-      checkDeviceLock();
-      updateTeacherUI();
-      showToast('Текущото устройство е отключено! 🔓');
-    }
-
-    function changeAdminPin() {
-      const newPin = document.getElementById('admin-new-pin').value.trim();
-      if (newPin.length < 3) {
-        showToast('ПИН кодът трябва да е поне 3 символа.');
-        return;
-      }
-      settings.adminPin = newPin;
-      saveLocalSettings();
-      document.getElementById('admin-new-pin').value = '';
-      showToast('ПИН кодът е сменен успешно! 🛡️');
-    }
-
-    function updateQrPreview() {
-      const url = document.getElementById('admin-site-url').value.trim() || window.location.href;
-      settings.siteUrl = url;
-      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=10&data=${encodeURIComponent(url)}`;
-      document.getElementById('admin-qr-img').src = qrSrc;
-      document.getElementById('poster-qr-img').src = qrSrc;
-    }
-
-    function printQrPoster() {
-      updateQrPreview();
-      applySchoolBranding();
-      setTimeout(() => window.print(), 250);
-    }
-
-    // =========================================================================
-    // 10. TV / ПРОЕКТОР РЕЖИМ (АВТО-ОПРЕСНЯВАНЕ НА 10 СЕК.)
-    // =========================================================================
-    function openTvMode() {
-      closeAdminModal();
-      document.getElementById('tv-overlay').classList.remove('hidden');
-      renderTvMode();
-      fetchRecordsFromSheet(false);
-
-      clearInterval(tvRefreshInterval);
-      tvRefreshInterval = setInterval(() => {
-        fetchRecordsFromSheet(false);
-      }, 10000);
-    }
-
-    function closeTvMode() {
-      document.getElementById('tv-overlay').classList.add('hidden');
-      clearInterval(tvRefreshInterval);
-    }
-
-    function renderTvMode() {
-      const grid = document.getElementById('tv-cards-grid');
-      const totalFortunes = records.reduce((acc, r) => acc + (r.fortunes?.length || 0), 0);
-      document.getElementById('tv-stats-pill').textContent = `${records.length} учители • ${totalFortunes} късмета`;
-      document.getElementById('tv-last-update').textContent = `Последно обновяване: ${new Date().toLocaleTimeString('bg-BG')}`;
-
-      if (records.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full text-center py-20 text-2xl text-cream/70 font-display">
-            ✨ Очакваме първите изтеглени късмети... ✨
-          </div>`;
-        return;
-      }
-
-      // Показва последните 9 учители
-      const latest = [...records].slice(0, 9);
-      grid.innerHTML = latest.map(r => {
-        const lastId = r.fortunes[r.fortunes.length - 1];
-        const f = FORTUNES.find(item => item.id === lastId);
-        return `
-          <div class="p-6 rounded-3xl bg-chalkboardDark/90 border-2 border-gold/40 shadow-xl flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="font-display font-bold text-xl text-goldLight truncate">👩‍🏫 ${escapeHtml(r.name)}</span>
-              <span class="px-2.5 py-1 rounded-full bg-bordeaux text-cream text-xs font-bold">${r.fortunes.length} / 3 ⭐</span>
-            </div>
-            ${f ? `
-              <div class="flex items-start gap-3">
-                <span class="text-4xl">${f.emoji}</span>
-                <p class="text-cream/95 text-base sm:text-lg leading-snug font-semibold">${f.text}</p>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // 11. ПОМОЩНИ ФУНКЦИИ: CONFIRM МОДАЛ, TOAST, КОНФЕТИ, СНЯГ
-    // =========================================================================
-    function openConfirmModal(title, message, onConfirm) {
-      document.getElementById('confirm-title').textContent = title;
-      document.getElementById('confirm-message').textContent = message;
-      confirmCallback = onConfirm;
-      document.getElementById('confirm-modal').classList.remove('hidden');
-    }
-
-    function closeConfirmModal() {
-      document.getElementById('confirm-modal').classList.add('hidden');
-      confirmCallback = null;
-    }
-
-    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
-      if (typeof confirmCallback === 'function') confirmCallback();
-      closeConfirmModal();
-    });
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('opacity-0', 'translate-y-4');
-      t.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        t.classList.remove('opacity-100', 'translate-y-0');
-        t.classList.add('opacity-0', 'translate-y-4');
-      }, 2600);
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    // Конфети
-    const confettiCanvas = document.getElementById('confetti-canvas');
-    const cCtx = confettiCanvas.getContext('2d');
-    let particles = [];
-    let animId = null;
-
-    function resizeCanvas() {
-      confettiCanvas.width = window.innerWidth;
-      confettiCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
     function launchConfetti() {
-      const colors = ['#f4c430', '#fce38a', '#fdf8ee', '#8b1e3f', '#2ecc71', '#e74c3c'];
-      const ox = confettiCanvas.width / 2;
-      const oy = confettiCanvas.height * 0.42;
-
-      for (let i = 0; i < 60; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 3 + Math.random() * 8;
-        particles.push({
-          x: ox, y: oy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 3,
-          size: 5 + Math.random() * 6,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rot: Math.random() * 360,
-          rotSpeed: (Math.random() - 0.5) * 10,
-          alpha: 1,
-          g: 0.18
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#f4c430', '#fce38a', '#8b1e3f', '#ffffff', '#2ec4b6'];
+      const pieces = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        size: 5 + Math.random() * 7,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 90 + Math.random() * 40
+      }));
+      let frame = 0;
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= 1;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
         });
+        frame++;
+        if (frame < 130) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
-      if (!animId) animateConfetti();
-    }
-
-    function animateConfetti() {
-      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += p.g;
-        p.rot += p.rotSpeed;
-        p.alpha -= 0.013;
-        if (p.alpha <= 0 || p.y > confettiCanvas.height + 20) {
-          particles.splice(i, 1);
-          continue;
-        }
-        cCtx.save();
-        cCtx.globalAlpha = p.alpha;
-        cCtx.translate(p.x, p.y);
-        cCtx.rotate((p.rot * Math.PI) / 180);
-        cCtx.fillStyle = p.color;
-        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-        cCtx.restore();
-      }
-      if (particles.length > 0) {
-        animId = requestAnimationFrame(animateConfetti);
-      } else {
-        animId = null;
-      }
+      requestAnimationFrame(step);
     }
 
     function createSnowflakes() {
-      const container = document.getElementById('snow-container');
-      const symbols = ['❄', '✦', '✧', '•'];
-      for (let i = 0; i < 18; i++) {
-        const el = document.createElement('div');
-        el.className = 'snowflake';
-        el.textContent = symbols[i % symbols.length];
-        el.style.left = Math.random() * 100 + 'vw';
-        el.style.fontSize = (10 + Math.random() * 14) + 'px';
-        el.style.animationDuration = (10 + Math.random() * 14) + 's';
-        el.style.animationDelay = (Math.random() * 10) + 's';
-        container.appendChild(el);
+      const wrap = document.getElementById('snow-container');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = '❄';
+        const dur = 8 + Math.random() * 10;
+        const delay = Math.random() * -12;
+        flake.style.cssText = `left:${Math.random()*100}%;font-size:${10+Math.random()*14}px;opacity:${0.18+Math.random()*0.38};animation-duration:${dur}s;animation-delay:${delay}s;`;
+        wrap.appendChild(flake);
+      }
+    }
+
+    async function fetchRecordsFromSheet(showMsg) {
+      if (!sheetUrl) { updateSyncBadge('local'); return; }
+      try {
+        const res = await fetch(`${sheetUrl}?t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
+        const data = await res.json();
+        if (data && Array.isArray(data.records)) {
+          records = data.records.map(r => ({
+            normalizedName: r.normalizedName,
+            name: r.name,
+            fortunes: Array.isArray(r.fortunes) ? r.fortunes : (typeof r.fortunes === 'string' ? JSON.parse(r.fortunes || '[]') : []),
+            updatedAt: r.updatedAt || ''
+          }));
+          saveLocalRecords();
+          updateSyncBadge('connected');
+          updateTeacherUI();
+          renderAdminRecords();
+          if (showMsg) showToast('Данните са обновени! ✅');
+        }
+      } catch (e) {
+        updateSyncBadge('error');
+        if (showMsg) showToast('Няма връзка с Google Таблицата.');
+      }
+    }
+
+    async function postToSheet(payload) {
+      if (!sheetUrl) return;
+      try {
+        await fetch(sheetUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        updateSyncBadge('connected');
+      } catch (e) {
+        // Резервен тих опит (no-cors), за да стигне записът до Google Таблицата
+        try {
+          await fetch(sheetUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          updateSyncBadge('connected');
+        } catch (err) {
+          updateSyncBadge('error');
+        }
+      }
+    }
+
+    function updateSyncBadge(status) {
+      syncStatus = status;
+      const badge = document.getElementById('admin-sync-badge');
+      if (!badge) return;
+      if (status === 'connected') badge.textContent = '🟢 Свързано с Google Таблица';
+      else if (status === 'error') badge.textContent = '🔴 Грешка при връзка';
+      else badge.textContent = '🟡 Локален режим';
+    }
+
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      if (modal) modal.classList.remove('hidden');
+      const pin = document.getElementById('admin-pin-input');
+      if (pin) { pin.value = ''; pin.focus(); }
+    }
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+    function verifyAdminPin() {
+      const pin = (document.getElementById('admin-pin-input')?.value || '').trim();
+      const err = document.getElementById('admin-pin-error');
+      if (pin === (settings.adminPin || DEFAULT_ADMIN_PIN)) {
+        if (err) err.classList.add('hidden');
+        document.getElementById('admin-pin-screen')?.classList.add('hidden');
+        document.getElementById('admin-content')?.classList.remove('hidden');
+        document.getElementById('admin-sheet-url').value = sheetUrl || '';
+        document.getElementById('admin-school-input').value = settings.schoolName || '';
+        document.getElementById('admin-wish-input').value = settings.wishText || '';
+        document.getElementById('admin-device-lock-toggle').checked = !!settings.deviceLock;
+        document.getElementById('admin-site-url').value = settings.siteUrl || window.location.href.split('#')[0];
+        renderAdminRecords();
+        updateQrPreview();
+      } else {
+        if (err) err.classList.remove('hidden');
+      }
+    }
+    function saveAndSyncSheet() {
+      sheetUrl = (document.getElementById('admin-sheet-url')?.value || '').trim();
+      try { localStorage.setItem(LS_KEYS.SHEET_URL, sheetUrl); } catch (e) {}
+      fetchRecordsFromSheet(true);
+    }
+    function renderAdminRecords() {
+      const list = document.getElementById('admin-records-list');
+      const stats = document.getElementById('admin-stats-text');
+      const q = (document.getElementById('admin-search')?.value || '').trim().toLowerCase();
+      const totalFortunes = records.reduce((sum, r) => sum + r.fortunes.length, 0);
+      if (stats) stats.textContent = `${records.length} учители • ${totalFortunes} изтеглени късмета`;
+      if (!list) return;
+      const filtered = records.filter(r => {
+        if (!q) return true;
+        if (r.name.toLowerCase().includes(q)) return true;
+        return r.fortunes.some(id => {
+          const f = FORTUNES.find(x => x.id === id);
+          return f && f.text.toLowerCase().includes(q);
+        });
+      });
+      list.innerHTML = filtered.map(r => {
+        const fortuneItems = r.fortunes.map(id => {
+          const f = FORTUNES.find(x => x.id === id);
+          return f ? `<div class="text-xs text-cream/85 mt-1">${f.emoji} ${escapeHtml(f.text.replace(/\n/g, ' '))}</div>` : '';
+        }).join('');
+        return `
+        <div class="p-3 rounded-xl bg-boardDark border border-cream/15 flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-goldLight text-sm">${escapeHtml(r.name)} (${r.fortunes.length}/${MAX_FORTUNES})</div>
+            <div class="text-[11px] text-cream/55">${escapeHtml(r.updatedAt || '')}</div>
+            ${fortuneItems}
+          </div>
+          <button onclick="deleteRecord('${escapeHtml(r.normalizedName)}')" class="px-2.5 py-1 rounded-lg bg-red-700/80 text-white text-xs font-bold shrink-0">Изтрий</button>
+        </div>`;
+      }).join('') || '<p class="text-xs text-cream/60 text-center py-4">Няма записи.</p>';
+    }
+    function deleteRecord(norm) {
+      records = records.filter(r => r.normalizedName !== norm);
+      saveLocalRecords();
+      postToSheet({ action: 'delete', normalizedName: norm });
+      renderAdminRecords();
+      updateTeacherUI();
+    }
+    function confirmClearAll() {
+      confirmCallback = () => {
+        records = [];
+        saveLocalRecords();
+        postToSheet({ action: 'clear' });
+        renderAdminRecords();
+        updateTeacherUI();
+        showToast('Всички записи са изчистени.');
+      };
+      document.getElementById('confirm-modal')?.classList.remove('hidden');
+      document.getElementById('confirm-ok-btn').onclick = () => {
+        if (confirmCallback) confirmCallback();
+        closeConfirmModal();
+      };
+    }
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal')?.classList.add('hidden');
+    }
+    function exportCsv() {
+      let csv = '\uFEFFИме;Късмети;Последна промяна\n';
+      records.forEach(r => {
+        const texts = r.fortunes.map(id => (FORTUNES.find(f => f.id === id)?.text || '').replace(/\n/g, ' ')).join(' | ');
+        csv += `"${r.name}";"${texts}";"${r.updatedAt || ''}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'pgi-kusmeti.csv';
+      link.click();
+    }
+    function saveGeneralSettings() {
+      settings.schoolName = document.getElementById('admin-school-input')?.value.trim() || settings.schoolName;
+      settings.wishText = document.getElementById('admin-wish-input')?.value.trim() || settings.wishText;
+      settings.deviceLock = !!document.getElementById('admin-device-lock-toggle')?.checked;
+      settings.siteUrl = document.getElementById('admin-site-url')?.value.trim() || '';
+      try { localStorage.setItem(LS_KEYS.SETTINGS, JSON.stringify(settings)); } catch (e) {}
+      applySchoolBranding();
+      checkDeviceLock();
+      showToast('Настройките са запазени! ✅');
+    }
+    function unlockCurrentDevice() {
+      deviceOwner = '';
+      try { localStorage.removeItem(LS_KEYS.DEVICE_OWNER); } catch (e) {}
+      checkDeviceLock();
+      showToast('Устройството е отключено! 🔓');
+    }
+    function changeAdminPin() {
+      const np = (document.getElementById('admin-new-pin')?.value || '').trim();
+      if (np.length < 4) { showToast('ПИН кодът трябва да е поне 4 символа.'); return; }
+      settings.adminPin = np;
+      try { localStorage.setItem(LS_KEYS.SETTINGS, JSON.stringify(settings)); } catch (e) {}
+      document.getElementById('admin-new-pin').value = '';
+      showToast('ПИН кодът е сменен! 🔑');
+    }
+    function updateQrPreview() {
+      const url = (document.getElementById('admin-site-url')?.value || window.location.href).trim();
+      const qr = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(url)}`;
+      const img1 = document.getElementById('admin-qr-img');
+      const img2 = document.getElementById('poster-qr-img');
+      if (img1) img1.src = qr;
+      if (img2) img2.src = qr;
+    }
+    function printQrPoster() { window.print(); }
+    function openTvMode() {
+      document.getElementById('tv-overlay')?.classList.remove('hidden');
+      renderTvGrid();
+      clearInterval(tvRefreshInterval);
+      tvRefreshInterval = setInterval(() => { fetchRecordsFromSheet(false).then(renderTvGrid); }, 10000);
+    }
+    function closeTvMode() {
+      document.getElementById('tv-overlay')?.classList.add('hidden');
+      clearInterval(tvRefreshInterval);
+    }
+    function renderTvGrid() {
+      const grid = document.getElementById('tv-cards-grid');
+      const pill = document.getElementById('tv-stats-pill');
+      const total = records.reduce((s, r) => s + r.fortunes.length, 0);
+      if (pill) pill.textContent = `${records.length} учители • ${total} късмета`;
+      if (!grid) return;
+      grid.innerHTML = records.slice(-12).reverse().map(r => `
+        <div class="p-4 rounded-2xl bg-boardDark/90 border border-gold/40">
+          <div class="font-display font-bold text-goldLight text-lg mb-2">👩‍🏫 ${escapeHtml(r.name)}</div>
+          ${r.fortunes.map(id => {
+            const f = FORTUNES.find(x => x.id === id);
+            return f ? `<p class="text-sm text-cream/90 mb-1">${f.emoji} ${escapeHtml(f.text.replace(/\n/g, ' '))}</p>` : '';
+          }).join('')}
+        </div>`).join('');
+    }
+    function handleSecretTap() {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        openAdminModal();
+      } else {
+        secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 2500);
       }
     }
 
     // =========================================================================
-    // 12. ИНИЦИАЛИЗАЦИЯ
+    // ПРЕВКЛЮЧВАТЕЛ ЗА ТЕМА („Зелена класна дъска“ / „Коледен уют“)
     // =========================================================================
+    function buildGarland() {
+      const wrap = document.getElementById('cozy-garland');
+      if (!wrap) return;
+      const classes = ['b-gold', 'b-warm', 'b-red', 'b-green'];
+      const count = Math.max(12, Math.floor(window.innerWidth / 46));
+      let html = '<div class="garland-wire"></div>';
+      for (let i = 0; i < count; i++) {
+        const cls = classes[i % classes.length];
+        const delay = (i * 0.22).toFixed(2);
+        html += `<span class="bulb ${cls}" style="animation-delay:${delay}s"></span>`;
+      }
+      wrap.innerHTML = html;
+    }
+
+    function applyTheme(theme) {
+      currentTheme = theme === 'cozy' ? 'cozy' : 'chalkboard';
+      document.body.classList.remove('theme-chalkboard', 'theme-cozy');
+      document.body.classList.add(`theme-${currentTheme}`);
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', currentTheme === 'cozy' ? '#4a0e1b' : '#0f3d2e');
+      }
+
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      if (currentTheme === 'cozy') {
+        if (icon) icon.textContent = '🧑‍🏫';
+        if (label) label.textContent = 'Класна дъска';
+      } else {
+        if (icon) icon.textContent = '🎄';
+        if (label) label.textContent = 'Коледен уют';
+      }
+
+      if (currentTheme === 'cozy') buildGarland();
+    }
+
+    function toggleTheme() {
+      const next = currentTheme === 'chalkboard' ? 'cozy' : 'chalkboard';
+      applyTheme(next);
+      try { localStorage.setItem(LS_KEYS.THEME, next); } catch (e) {}
+      showToast(next === 'cozy' ? 'Тема: Коледен уют 🎄✨' : 'Тема: Зелена класна дъска 🧑‍🏫');
+    }
+
+    function downloadFortuneCard() {
+      const rec = getCurrentTeacherRecord();
+      if (!rec || rec.fortunes.length === 0) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+
+      const isCozy = currentTheme === 'cozy';
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+      if (isCozy) {
+        grad.addColorStop(0, '#4a0e1b');
+        grad.addColorStop(1, '#2c0710');
+      } else {
+        grad.addColorStop(0, '#0f3d2e');
+        grad.addColorStop(1, '#08231a');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Деликатна гирлянда най-отгоре на PNG картичката в тема „Коледен уют“
+      if (isCozy) {
+        const bulbColors = ['#ffd166', '#fff3b0', '#ef476f', '#2ec4b6'];
+        for (let i = 0; i < 14; i++) {
+          const bx = 95 + i * 68;
+          ctx.fillStyle = bulbColors[i % bulbColors.length];
+          ctx.beginPath();
+          ctx.arc(bx, 58, 9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.strokeStyle = isCozy ? '#ffd166' : '#f3c969';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(36, 36, 1008, 1278);
+
+      ctx.strokeStyle = isCozy ? 'rgba(255, 209, 102, 0.4)' : 'rgba(243, 201, 105, 0.35)';
+      ctx.setLineDash([14, 10]);
+      ctx.lineWidth = 3;
+      ctx.strokeRect(58, 58, 964, 1234);
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = isCozy ? '#ffe69e' : '#fce38a';
+      ctx.font = 'bold 30px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`🎄 ${settings.schoolName} ✨`, 540, 125);
+
+      ctx.fillStyle = '#fdf8ee';
+      ctx.font = 'bold 58px Comfortaa, sans-serif';
+      ctx.fillText('Учителски късмети', 540, 200);
+
+      ctx.fillStyle = isCozy ? '#0f3d2e' : '#8b1e3f';
+      roundRect(ctx, 200, 235, 680, 74, 37, true, false);
+      ctx.strokeStyle = isCozy ? '#ffd166' : '#f3c969';
+      ctx.lineWidth = 3;
+      roundRect(ctx, 200, 235, 680, 74, 37, false, true);
+
+      ctx.fillStyle = '#fdf8ee';
+      ctx.font = 'bold 34px Nunito, sans-serif';
+      ctx.fillText(`👩‍🏫 ${rec.name}`, 540, 284);
+
+      let startY = 365;
+      rec.fortunes.forEach((id, idx) => {
+        const f = FORTUNES.find(item => item.id === id);
+        if (!f) return;
+
+        ctx.fillStyle = 'rgba(253, 248, 238, 0.96)';
+        roundRect(ctx, 90, startY, 900, 255, 28, true, false);
+
+        ctx.fillStyle = isCozy ? '#4a0e1b' : '#8b1e3f';
+        ctx.font = 'bold 24px Nunito, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${f.emoji}  КЪСМЕТ №${idx + 1} • ${f.category.toUpperCase()}`, 130, startY + 52);
+
+        ctx.fillStyle = isCozy ? '#2c0710' : '#09281e';
+        ctx.font = 'bold 31px Nunito, sans-serif';
+        const rhymeLines = f.text.split('\n');
+        let lineY = startY + 115;
+        rhymeLines.forEach(rl => {
+          wrapCanvasText(ctx, rl, 130, lineY, 820, 42);
+          lineY += 46;
+        });
+
+        startY += 290;
+      });
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = isCozy ? '#ffe69e' : '#fce38a';
+      ctx.font = 'bold 28px Nunito, sans-serif';
+      ctx.fillText('❄️ Весели празници и успешна нова година! ❄️', 540, 1260);
+
+      const link = document.createElement('a');
+      link.download = `kusmeti-${rec.normalizedName.replace(/\s+/g, '-')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Картичката е запазена! 🖼️✨');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadLocalState();
+      applyTheme(currentTheme);
       applySchoolBranding();
       checkDeviceLock();
       document.getElementById('sound-icon').textContent = isSoundMuted ? '🔇' : '🔊';
       updateTeacherUI();
       createSnowflakes();
+      window.addEventListener('resize', () => { if (currentTheme === 'cozy') buildGarland(); });
 
-      document.getElementById('teacher-name').addEventListener('input', updateTeacherUI);
-      document.getElementById('admin-pin-input').addEventListener('keydown', e => {
-        if (e.key === 'Enter') verifyAdminPin();
+      const nameInput = document.getElementById('teacher-name');
+      if (nameInput) nameInput.addEventListener('input', updateTeacherUI);
+
+      document.getElementById('secret-tap-badge')?.addEventListener('click', handleSecretTap);
+      document.getElementById('secret-tap-title')?.addEventListener('click', handleSecretTap);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && e.code === 'KeyA') {
+          e.preventDefault();
+          openAdminModal();
+        }
       });
 
-      // Автоматично зареждане от Google Таблица, ако има зададен URL
-      if (getActiveSheetUrl()) {
-        fetchRecordsFromSheet(false);
-      } else {
-        updateSyncStatusUI('local');
-      }
+      fetchRecordsFromSheet(false);
     });
   </script>
 </body>
